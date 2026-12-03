@@ -1,7 +1,10 @@
 {% extends "base.html" %}
-{% load static %}
-{% block title %}{{ blog.title }} — противопожарные двери{% endblock title %}
-{% block description %}{{ blog.excerpt|truncatewords:28 }}{% endblock description %}
+{% load static thumbs %}
+{% block title %}{{ blog.title }}{% endblock title %}
+{% block description %}{{ blog.excerpt|truncatechars:160 }}{% endblock description %}
+{% block og_title %}{{ blog.title }}{% endblock og_title %}
+{% block og_description %}{{ blog.excerpt|truncatechars:160 }}{% endblock og_description %}
+{% block og_image %}{% if photos %}{{ site.url }}{{ photos.0.photo|thumb:1200 }}{% else %}{{ block.super }}{% endif %}{% endblock og_image %}
 {% block content %}
 
 <section class="page-head page-head--article">
@@ -21,7 +24,7 @@
         <div class="article-photos">
             {% for photo in photos %}
             <a href="{{ photo.photo.url }}" data-lightbox="article" data-caption="{{ photo.caption|default:'' }}">
-                <img src="{{ photo.photo.url }}" alt="{{ photo.caption|default:blog.title }}" loading="lazy">
+                <img src="{{ photo.photo|thumb:520 }}" alt="{{ photo.caption|default:blog.title }}" loading="lazy">
             </a>
             {% endfor %}
         </div>

@@ -1,0 +1,60 @@
+{% extends "admin/base_site.html" %}
+{% load i18n admin_dashboard log %}
+
+{% block bodyclass %}{{ block.super }} dashboard af-home{% endblock %}
+{% block nav-breadcrumbs %}{% endblock %}
+{% block nav-sidebar %}{% endblock %}
+{% block coltype %}colM{% endblock %}
+
+{% block content %}
+<div id="content-main">
+    {% admin_dashboard as cards %}
+    <div class="af-cards">
+        {% for card in cards %}
+        <section class="af-card">
+            <h2><a href="{{ card.url }}">{{ card.title }}</a></h2>
+            <p class="af-card__count">{{ card.count }}</p>
+            <p class="af-card__text">{{ card.text }}</p>
+            {% if card.note %}<p class="af-card__note"><a href="{{ card.note.url }}">{{ card.note.label }}</a></p>{% endif %}
+            <p class="af-card__actions">
+                <a class="button default" href="{{ card.add.url }}">{{ card.add.label }}</a>
+                <a class="button" href="{{ card.url }}">{{ card.all }}</a>
+            </p>
+        </section>
+        {% endfor %}
+    </div>
+
+    <div class="af-columns">
+        <section class="af-panel">
+            <h2>Как это работает</h2>
+            <ul class="af-tips">
+                <li>Изменения видны на сайте сразу после кнопки «Сохранить».</li>
+                <li>Цену и подписи можно править прямо в списке: поменяйте значения и нажмите «Сохранить» под таблицей.</li>
+                <li>Похожий товар быстрее сделать копией: откройте товар и нажмите «Создать копию».</li>
+                <li>Поднять или снизить цены сразу у многих товаров: отметьте их галочками в списке и выберите действие «Изменить цены на процент».</li>
+                <li>Предел огнестойкости в карточке сайт берёт из названия товара — пишите в нём EI 30, EI 60, EIW 60.</li>
+            </ul>
+        </section>
+
+        <section class="af-panel">
+            <h2>Последние изменения</h2>
+            {% get_admin_log 6 as admin_log for_user user %}
+            {% if not admin_log %}
+            <p class="af-quiet">Здесь появится то, что вы недавно меняли.</p>
+            {% else %}
+            <ul class="af-log">
+                {% for entry in admin_log %}
+                <li>
+                    <span class="af-log__what">{% if entry.is_addition %}Добавлено{% elif entry.is_change %}Изменено{% else %}Удалено{% endif %}</span>
+                    {% if entry.is_deletion or not entry.get_admin_url %}{{ entry.object_repr }}{% else %}<a href="{{ entry.get_admin_url }}">{{ entry.object_repr }}</a>{% endif %}
+                </li>
+                {% endfor %}
+            </ul>
+            {% endif %}
+            {% if perms.auth.change_user %}
+            <p class="af-quiet"><a href="{% url 'admin:auth_user_changelist' %}">Пользователи и доступ</a></p>
+            {% endif %}
+        </section>
+    </div>
+</div>
+{% endblock %}

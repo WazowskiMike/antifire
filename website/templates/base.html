@@ -9,11 +9,27 @@
     <meta name="description" content="{% block description %}Противопожарные двери, ворота и люки по вашим размерам. Производство в Москве за 24 часа, бесплатный замер, доставка и монтаж, сертификаты пожарной безопасности.{% endblock description %}">
     <meta name="yandex-verification" content="b53ff5a9f8e98244" />
     <meta name="theme-color" content="#ffffff">
-    <link rel="icon" href="{% static 'img/logo.png' %}" type="image/png">
+    <link rel="canonical" href="{{ canonical_url }}">
+    <meta property="og:type" content="website">
+    <meta property="og:site_name" content="{{ site.name }}">
+    <meta property="og:locale" content="ru_RU">
+    <meta property="og:url" content="{{ canonical_url }}">
+    <meta property="og:title" content="{% block og_title %}{{ site.name }} в Москве — по вашим размерам за 24 часа{% endblock og_title %}">
+    <meta property="og:description" content="{% block og_description %}Производство в Москве, бесплатный замер, доставка и монтаж. На каждое изделие — сертификат пожарной безопасности.{% endblock og_description %}">
+    <meta property="og:image" content="{% block og_image %}{{ site.url }}{% static 'img/og.png' %}{% endblock og_image %}">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <meta name="twitter:card" content="summary_large_image">
+    <link rel="icon" href="{% static 'img/favicon.ico' %}" sizes="any">
+    <link rel="icon" href="{% static 'img/favicon.png' %}" type="image/png" sizes="192x192">
+    <link rel="apple-touch-icon" href="{% static 'img/apple-touch-icon.png' %}">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Onest:wght@400;500;600;700&family=Sofia+Sans+Extra+Condensed:wght@600;700;800&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="{% static 'css/site.css' %}">
+    <link rel="stylesheet" href="{% static 'css/site.css' %}?v={{ site.static_version }}">
+    <script type="application/ld+json">{{ organization_ld|safe }}</script>
+    {% if breadcrumbs_ld %}<script type="application/ld+json">{{ breadcrumbs_ld|safe }}</script>{% endif %}
+    {% block head %}{% endblock head %}
     <!-- Yandex.Metrika counter -->
     <script type="text/javascript">
         (function(m,e,t,r,i,k,a){m[i]=m[i]||function(){(m[i].a=m[i].a||[]).push(arguments)};
@@ -65,7 +81,7 @@
                 </span>
             </a>
             <nav class="nav" aria-label="Основное меню">
-                <a href="{% url 'index' %}#catalog">Каталог</a>
+                <a href="{% url 'index' %}#catalog" {% if current == 'catalog' or current == 'catalog_category' or current == 'catalog_product' %}aria-current="page"{% endif %}>Каталог</a>
                 <a href="{% url 'galery' %}" {% if current == 'galery' or current == 'galery_detail' %}aria-current="page"{% endif %}>Галерея</a>
                 <a href="{% url 'delivery' %}" {% if current == 'delivery' %}aria-current="page"{% endif %}>Доставка и монтаж</a>
                 <a href="{% url 'sertificates' %}" {% if current == 'sertificates' %}aria-current="page"{% endif %}>Сертификаты</a>
@@ -132,11 +148,11 @@
             </div>
             <nav class="footer__col" aria-label="Каталог">
                 <h2 class="footer__title">Каталог</h2>
-                <a href="{% url 'index' %}?category=fire_doors#catalog">Противопожарные двери</a>
-                <a href="{% url 'index' %}?category=fire_gates#catalog">Противопожарные ворота</a>
-                <a href="{% url 'index' %}?category=fire_hatches#catalog">Противопожарные люки</a>
-                <a href="{% url 'index' %}?category=aluminum_structures#catalog">Алюминиевые конструкции</a>
-                <a href="{% url 'index' %}?category=technical_products#catalog">Технические изделия</a>
+                <a href="{% url 'catalog_category' 'fire_doors' %}">Противопожарные двери</a>
+                <a href="{% url 'catalog_category' 'fire_gates' %}">Противопожарные ворота</a>
+                <a href="{% url 'catalog_category' 'fire_hatches' %}">Противопожарные люки</a>
+                <a href="{% url 'catalog_category' 'aluminum_structures' %}">Алюминиевые конструкции</a>
+                <a href="{% url 'catalog_category' 'technical_products' %}">Технические изделия</a>
             </nav>
             <nav class="footer__col" aria-label="Покупателю">
                 <h2 class="footer__title">Покупателю</h2>
@@ -185,7 +201,7 @@
         </button>
     </dialog>
 
-    <script src="{% static 'js/site.js' %}" defer></script>
+    <script src="{% static 'js/site.js' %}?v={{ site.static_version }}" defer></script>
     {% block scripts %}{% endblock scripts %}
 </body>
 

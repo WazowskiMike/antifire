@@ -1,5 +1,5 @@
 {% extends "base.html" %}
-{% load static %}
+{% load static thumbs %}
 {% block title %}Галерея и кейсы — установленные противопожарные двери{% endblock title %}
 {% block description %}Фотографии установленных противопожарных дверей и ворот, кейсы с объектов наших клиентов.{% endblock description %}
 {% block content %}
@@ -25,7 +25,7 @@
             {% for blog in blogs %}
             <a class="case" href="{% url 'galery_detail' blog.slug %}">
                 <span class="case__photo">
-                    {% if blog.photos.first %}<img src="{{ blog.photos.first.photo.url }}" alt="" loading="lazy">{% endif %}
+                    {% if blog.photos.first %}<img src="{{ blog.photos.first.photo|thumb:640 }}" alt="{{ blog.title }}" loading="lazy">{% endif %}
                 </span>
                 <span class="case__body">
                     <span class="case__title">{{ blog.title }}</span>
@@ -48,7 +48,7 @@
         <div class="tiles">
             {% for photo in galery.photos.all %}
             <a class="tiles__item" href="{{ photo.photo.url }}" data-lightbox="gallery" data-caption="{{ photo.caption }}">
-                <img src="{{ photo.photo.url }}" alt="{{ photo.caption|default:'Установленная противопожарная дверь' }}" loading="lazy">
+                <img src="{{ photo.photo|thumb:520 }}" alt="{{ photo.caption|default:'Установленная противопожарная дверь' }}" loading="lazy">
             </a>
             {% endfor %}
         </div>

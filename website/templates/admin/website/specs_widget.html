@@ -1,0 +1,33 @@
+<div class="af-specs" data-specs data-name="{{ widget.name }}" data-source-url="{{ source_url }}">
+    <div class="af-specs__head" aria-hidden="true">
+        <span>Характеристика</span>
+        <span>Значение</span>
+    </div>
+    <div class="af-specs__rows" data-specs-rows>
+        {% for name, value in rows %}
+        {% include "admin/website/specs_row.html" %}
+        {% endfor %}
+    </div>
+    <template data-specs-template>
+        {% include "admin/website/specs_row.html" with name="" value="" %}
+    </template>
+
+    <p class="af-specs__empty" data-specs-empty hidden>Характеристик пока нет. Добавьте строку или возьмите готовые из похожего товара.</p>
+
+    <div class="af-specs__tools">
+        <button type="button" class="button" data-specs-add>Добавить строку</button>
+        {% if sources %}
+        <span class="af-specs__copy">
+            <select data-specs-source aria-label="Товар, из которого взять характеристики">
+                <option value="">Взять из другого товара…</option>
+                {% for pk, title in sources %}<option value="{{ pk }}">{{ title }}</option>{% endfor %}
+            </select>
+            <button type="button" class="button" data-specs-copy>Скопировать</button>
+        </span>
+        {% endif %}
+    </div>
+
+    <datalist id="{{ widget.name }}-names">
+        {% for suggestion in suggestions %}<option value="{{ suggestion }}">{% endfor %}
+    </datalist>
+</div>

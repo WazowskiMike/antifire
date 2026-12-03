@@ -1,6 +1,7 @@
 {% extends "base.html" %}
-{% load static %}
+{% load static thumbs %}
 {% block title %}Противопожарные двери в Москве — производство по вашим размерам за 24 часа{% endblock title %}
+{% block head %}<script type="application/ld+json">{{ faq_ld|safe }}</script>{% endblock head %}
 {% block content %}
 
 <section class="hero">
@@ -116,7 +117,7 @@
         </div>
         <div class="ranges">
             {% for category in categories %}
-            <a class="range" href="?category={{ category.key }}#catalog" data-category-link="{{ category.key }}">
+            <a class="range" href="{% url 'catalog_category' category.key %}">
                 <img class="range__photo" src="{{ category.photo.url }}" alt="" loading="lazy">
                 <span>
                     <span class="range__name">{{ category.label }}</span>
@@ -138,34 +139,23 @@
             <p class="catalog__count" data-catalog-count aria-live="polite"></p>
         </div>
 
+        {# Чипы — ссылки на страницы категорий; site.js превращает их в фильтр без перехода #}
         <div class="chips" role="group" aria-label="Категория">
-            <button class="chip" type="button" data-filter="" aria-pressed="false">Все изделия</button>
+            <a class="chip" href="{% url 'catalog' %}" role="button" data-filter="" aria-pressed="false">Все изделия</a>
             {% for category in categories %}
-            <button class="chip" type="button" data-filter="{{ category.key }}" aria-pressed="{% if category.key == default_category %}true{% else %}false{% endif %}">{{ category.label }}</button>
+            <a class="chip" href="{% url 'catalog_category' category.key %}" role="button" data-filter="{{ category.key }}" aria-pressed="{% if category.key == default_category %}true{% else %}false{% endif %}">{{ category.label }}</a>
             {% endfor %}
         </div>
 
         <div class="products" id="product-list">
             {% for product in products %}
-            <article class="product" data-category="{{ product.category }}" {% if not product.is_initial %}hidden{% endif %}>
-                <button class="product__photo" type="button" data-product="{{ product.id }}" data-title="{{ product.title }}" aria-label="Подробнее: {{ product.title }}">
-                    <img src="{{ product.photo.url }}" alt="{{ product.title }}" loading="lazy">
-                    {% if product.rating %}<span class="plate">{{ product.rating }}</span>{% endif %}
-                </button>
-                <div class="product__body">
-                    <h3 class="product__title">{{ product.title }}</h3>
-                    <p class="product__price">от {{ product.price_display }} {{ product.price_unit }}</p>
-                    <div class="product__actions">
-                        <button class="btn btn--ghost btn--small" type="button" data-product="{{ product.id }}" data-title="{{ product.title }}">Подробнее</button>
-                        <button class="btn btn--red btn--small" type="button" data-order="{{ product.title }}">Заказать</button>
-                    </div>
-                </div>
-            </article>
+            {% include "_product_card.html" %}
             {% endfor %}
         </div>
 
         <div class="catalog__more">
             <button class="btn btn--ghost" type="button" data-catalog-more>Показать ещё 8</button>
+            <a class="text-link" href="{% url 'catalog_category' default_category %}" data-catalog-link>Открыть раздел целиком</a>
         </div>
     </div>
     <noscript><style>.product[hidden] { display: flex !important; } [data-catalog-more] { display: none; }</style></noscript>
@@ -186,7 +176,10 @@
                 <span class="product-dialog__price" data-pd-price></span>
                 <span class="plate" data-pd-rating></span>
             </div>
-            <button class="btn btn--red product-dialog__order" type="button" data-pd-order data-order="">Заказать эту модель</button>
+            <div class="product-dialog__actions">
+                <button class="btn btn--red" type="button" data-pd-order data-order="">Заказать эту модель</button>
+                <a class="text-link" href="" data-pd-link>Открыть страницу модели</a>
+            </div>
             <div class="product-dialog__specs">
                 <h3 class="h3">Характеристики</h3>
                 <div class="prose prose--compact" data-pd-specs></div>
@@ -334,7 +327,7 @@
         <div class="strip">
             {% for photo in gallery_photos %}
             <a class="strip__item" href="{{ photo.photo.url }}" data-lightbox="works" data-caption="{{ photo.caption }}">
-                <img src="{{ photo.photo.url }}" alt="{{ photo.caption|default:'Установленная противопожарная дверь' }}" loading="lazy">
+                <img src="{{ photo.photo|thumb:520 }}" alt="{{ photo.caption|default:'Установленная противопожарная дверь' }}" loading="lazy">
             </a>
             {% endfor %}
         </div>
@@ -344,7 +337,7 @@
             {% for blog in blogs %}
             <a class="case" href="{% url 'galery_detail' blog.slug %}">
                 <span class="case__photo">
-                    {% if blog.photos.first %}<img src="{{ blog.photos.first.photo.url }}" alt="" loading="lazy">{% endif %}
+                    {% if blog.photos.first %}<img src="{{ blog.photos.first.photo|thumb:640 }}" alt="{{ blog.title }}" loading="lazy">{% endif %}
                 </span>
                 <span class="case__body">
                     <span class="case__title">{{ blog.title }}</span>
@@ -372,7 +365,7 @@
         <div class="docs">
             {% for certificate in certificates %}
             <a class="doc" href="{{ certificate.photo.url }}" data-lightbox="docs" data-caption="{{ certificate.title|default:'' }}">
-                <span class="doc__sheet"><img src="{{ certificate.photo.url }}" alt="{{ certificate.title|default:'Сертификат' }}" loading="lazy"></span>
+                <span class="doc__sheet"><img src="{{ certificate.photo|thumb:400 }}" alt="{{ certificate.title|default:'Сертификат' }}" loading="lazy"></span>
             </a>
             {% endfor %}
         </div>
@@ -387,34 +380,12 @@
             <p>Не нашли свой? Позвоните: <a class="text-link" href="tel:{{ site.phones.0.tel }}">{{ site.phones.0.display }}</a></p>
         </div>
         <div class="faq__list">
-            <details class="faq__item" open>
-                <summary>За сколько вы изготовите дверь?</summary>
-                <p class="faq__answer">Дверь по вашим размерам — за 24 часа. Часть моделей есть в наличии. Срок по воротам, алюминиевым и остеклённым конструкциям назовём после замера.</p>
+            {% for question, answer in faq %}
+            <details class="faq__item" {% if forloop.first %}open{% endif %}>
+                <summary>{{ question }}</summary>
+                <p class="faq__answer">{{ answer|safe }}</p>
             </details>
-            <details class="faq__item">
-                <summary>Можно заказать нестандартный размер?</summary>
-                <p class="faq__answer">Да. Делаем двери под ваш проём: узкие, широкие, полуторные и двупольные. Замерщик приезжает бесплатно и снимает точные размеры.</p>
-            </details>
-            <details class="faq__item">
-                <summary>Чем EI 30 отличается от EI 60?</summary>
-                <p class="faq__answer">Числом минут, которые дверь сдерживает огонь и жар: 30 или 60. Требуемый предел зависит от назначения помещения — он указан в проекте здания или в предписании пожарного надзора. Если документов под рукой нет, подскажем по телефону.</p>
-            </details>
-            <details class="faq__item">
-                <summary>Какие документы я получу?</summary>
-                <p class="faq__answer">Сертификат соответствия требованиям пожарной безопасности на изделие. Монтаж выполняем по лицензии. Все сертификаты, протоколы испытаний и лицензию можно посмотреть на странице <a class="text-link" href="{% url 'sertificates' %}">«Сертификаты»</a>.</p>
-            </details>
-            <details class="faq__item">
-                <summary>В какой цвет можно покрасить дверь?</summary>
-                <p class="faq__answer">Дверь можно взять в грунте под окраску или с порошковой окраской по каталогу RAL. В каталоге есть модели в RAL 7035, 7040, 9016, 8017, 5005, 3000 и других цветах — нужный оттенок уточните у менеджера.</p>
-            </details>
-            <details class="faq__item">
-                <summary>Вы доставляете в другие регионы?</summary>
-                <p class="faq__answer">Да, по всей России, включая удалённые районы. Срок — от 2 до 7 рабочих дней в зависимости от региона. По Московской области доставка бесплатная.</p>
-            </details>
-            <details class="faq__item">
-                <summary>Как узнать точную цену?</summary>
-                <p class="faq__answer">В каталоге цены указаны «от». Итог зависит от размера проёма, предела огнестойкости, остекления и фурнитуры. Точную сумму называем после бесплатного замера.</p>
-            </details>
+            {% endfor %}
         </div>
     </div>
 </section>

@@ -1,0 +1,17 @@
+{# Карточка товара в сетке .products. На главной ссылки с data-product открывают окно «Подробнее». #}
+{% with url=product.get_absolute_url %}
+<article class="product" data-category="{{ product.category }}" {% if product.is_hidden %}hidden{% endif %}>
+    <a class="product__photo" href="{{ url }}" data-product="{{ product.id }}" data-title="{{ product.title }}" tabindex="-1" aria-hidden="true">
+        <img src="{{ product.photo.url }}" alt="{{ product.title }}" loading="lazy">
+        {% if product.rating %}<span class="plate">{{ product.rating }}</span>{% endif %}
+    </a>
+    <div class="product__body">
+        <h3 class="product__title"><a href="{{ url }}" data-product="{{ product.id }}" data-title="{{ product.title }}">{{ product.title }}</a></h3>
+        <p class="product__price">от {{ product.price_display }} {{ product.price_unit }}</p>
+        <div class="product__actions">
+            <a class="btn btn--ghost btn--small" href="{{ url }}" data-product="{{ product.id }}" data-title="{{ product.title }}" aria-label="Подробнее: {{ product.title }}">Подробнее</a>
+            <button class="btn btn--red btn--small" type="button" data-order="{{ product.title }}">Заказать</button>
+        </div>
+    </div>
+</article>
+{% endwith %}

@@ -95,9 +95,9 @@ AUTH_PASSWORD_VALIDATORS = [
 # Internationalization
 # https://docs.djangoproject.com/en/5.1/topics/i18n/
 
-LANGUAGE_CODE = 'en-us'
+LANGUAGE_CODE = 'ru'
 
-TIME_ZONE = 'UTC'
+TIME_ZONE = 'Europe/Moscow'
 
 USE_I18N = True
 
@@ -115,11 +115,16 @@ DEFAULT_AUTO_FIELD = 'django.db.models.BigAutoField'
 TINYMCE_DEFAULT_CONFIG = {
     'valid_elements': '*[*]',  # Разрешить все HTML-теги и атрибуты
     'forced_root_block': 'p',  # Сохраняем текст в <p>
-    'height': 300,
+    'height': 420,
     'width': '100%',
-    'menubar': True,
-    'plugins': 'textcolor link image media preview codesample table charmap hr pagebreak lists paste',
-    'toolbar': 'undo redo | bold italic underline | fontselect fontsizeselect formatselect | alignleft aligncenter alignright alignjustify | outdent indent | numlist bullist | forecolor backcolor removeformat | pagebreak | charmap emoticons | fullscreen  preview save print | image media template link anchor codesample | ltr rtl',
+    # Только то, что нужно для статьи: заголовки, выделение, списки, ссылки
+    'menubar': False,
+    'branding': False,
+    'promotion': False,
+    'license_key': 'gpl',  # редактор используется по открытой лицензии
+    'plugins': 'link lists table autolink fullscreen',
+    'toolbar': 'undo redo | blocks formatselect | bold italic | bullist numlist | link table | removeformat | fullscreen',
+    'block_formats': 'Обычный текст=p; Заголовок=h2; Подзаголовок=h3',
     'setup': '''function(editor) {
         editor.on('NodeChange', function(e) {
             if (e && e.element.nodeName === 'IMG') {

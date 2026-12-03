@@ -1,0 +1,42 @@
+{% extends "base.html" %}
+{% load static %}
+{% block title %}Каталог противопожарных дверей, ворот и люков — модели и цены{% endblock title %}
+{% block og_title %}Каталог противопожарных дверей, ворот и люков{% endblock og_title %}
+{% block description %}Каталог производителя в Москве: {{ total }} {{ total_word }} — противопожарные двери, ворота, люки, алюминиевые и технические конструкции. Цены «от», точный расчёт после бесплатного замера.{% endblock description %}
+{% block content %}
+
+<section class="page-head">
+    <div class="container">
+        <ol class="crumbs">
+            <li><a href="{% url 'index' %}">Главная</a></li>
+            <li aria-current="page">Каталог</li>
+        </ol>
+        <h1 class="h1">Каталог противопожарных дверей, ворот и люков</h1>
+        <p class="lede">{{ price_note }}</p>
+    </div>
+</section>
+
+<section class="section">
+    <div class="container">
+        <div class="section__head">
+            <h2 class="h2">Разделы каталога</h2>
+            <p class="catalog__count">{{ total }} {{ total_word }}</p>
+        </div>
+        <div class="ranges">
+            {% for category in categories %}
+            <a class="range" href="{% url 'catalog_category' category.key %}">
+                <img class="range__photo" src="{{ category.photo.url }}" alt="" loading="lazy">
+                <span>
+                    <span class="range__name">{{ category.label }}</span>
+                    <span class="range__note">{{ category.note }}</span>
+                </span>
+                <span class="range__count">{{ category.count }} {{ category.count_word }}</span>
+                <span class="range__price">от {{ category.min_price }} {{ category.unit }}</span>
+                <svg class="icon" aria-hidden="true"><use href="#i-right"/></svg>
+            </a>
+            {% endfor %}
+        </div>
+    </div>
+</section>
+
+{% endblock content %}

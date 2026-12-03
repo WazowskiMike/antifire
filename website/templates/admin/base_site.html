@@ -1,0 +1,26 @@
+{% extends "admin/base.html" %}
+{% load static %}
+
+{% block title %}{% if subtitle %}{{ subtitle }} | {% endif %}{{ title }} | {{ site_title }}{% endblock %}
+
+{# Тёмную тему отключаем: оформление сделано под светлую #}
+{% block dark-mode-vars %}{% endblock %}
+
+{% block extrastyle %}{{ block.super }}<link rel="stylesheet" href="{% static 'css/admin.css' %}?v=1">{% endblock %}
+
+{% block branding %}
+<div id="site-name"><a href="{% url 'admin:index' %}">{{ site_header }} <span class="af-brand-note">управление сайтом</span></a></div>
+{% endblock %}
+
+{% block welcome-msg %}<strong>{% firstof user.get_short_name user.get_username %}</strong> ·{% endblock %}
+
+{% block nav-global %}
+{% if user.is_active and user.is_staff and not is_popup %}
+<nav class="af-nav" aria-label="Разделы">
+    {% if perms.website.change_product %}<a href="{% url 'admin:website_product_changelist' %}">Товары</a>{% endif %}
+    {% if perms.website.change_sertificate %}<a href="{% url 'admin:website_sertificate_changelist' %}">Сертификаты</a>{% endif %}
+    {% if perms.website.change_galleryphoto %}<a href="{% url 'admin:website_galleryphoto_changelist' %}">Фото с объектов</a>{% endif %}
+    {% if perms.website.change_blog %}<a href="{% url 'admin:website_blog_changelist' %}">Кейсы и статьи</a>{% endif %}
+</nav>
+{% endif %}
+{% endblock %}

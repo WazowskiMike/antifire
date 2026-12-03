@@ -1,0 +1,46 @@
+{% extends "admin/base_site.html" %}
+{% load admin_urls %}
+
+{% block breadcrumbs %}
+<div class="breadcrumbs">
+    <a href="{% url 'admin:index' %}">Начало</a>
+    &rsaquo; <a href="{% url opts|admin_urlname:'changelist' %}">{{ opts.verbose_name_plural|capfirst }}</a>
+    &rsaquo; {{ title }}
+</div>
+{% endblock %}
+
+{% block content %}
+<div id="content-main">
+    <form method="post" class="af-form">
+        {% csrf_token %}
+        <input type="hidden" name="action" value="change_prices">
+        <input type="hidden" name="select_across" value="{{ select_across }}">
+        {% for pk in selected %}<input type="hidden" name="{{ action_checkbox_name }}" value="{{ pk }}">{% endfor %}
+
+        <p class="af-form__intro">Выбрано товаров: {{ count }}. Новая цена посчитается от текущей у каждого товара.</p>
+        <fieldset class="module aligned">
+            {% for field in form %}
+            <div class="form-row">
+                {{ field.errors }}
+                <div class="flex-container">{{ field.label_tag }}{{ field }}</div>
+                {% if field.help_text %}<div class="help">{{ field.help_text }}</div>{% endif %}
+            </div>
+            {% endfor %}
+        </fieldset>
+
+        <details class="af-details">
+            <summary>Показать выбранные товары и текущие цены</summary>
+            <ul>
+                {% for product in products %}
+                <li>{{ product.title }} — {{ product.price_display }} {{ product.price_unit }}</li>
+                {% endfor %}
+            </ul>
+        </details>
+
+        <div class="submit-row">
+            <input type="submit" class="default" name="apply" value="Изменить цены">
+            <a class="closelink" href="{% url opts|admin_urlname:'changelist' %}">Отмена</a>
+        </div>
+    </form>
+</div>
+{% endblock %}

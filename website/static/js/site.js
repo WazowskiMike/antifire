@@ -5,6 +5,9 @@
     const $ = (selector, root = document) => root.querySelector(selector);
     const $$ = (selector, root = document) => Array.from(root.querySelectorAll(selector));
 
+    // Клик с Ctrl, Cmd или Shift — человек открывает ссылку в новой вкладке, не мешаем
+    const plainClick = (event) => event.button === 0 && !event.metaKey && !event.ctrlKey && !event.shiftKey && !event.altKey;
+
     /* --- Диалоги: закрытие по кнопке и по клику на фон -------------------- */
 
     $$('dialog').forEach((dialog) => {
@@ -65,6 +68,7 @@
         const chips = $$('[data-filter]', catalog);
         const more = $('[data-catalog-more]', catalog);
         const count = $('[data-catalog-count]', catalog);
+        const sectionLink = $('[data-catalog-link]', catalog);
         let category = catalog.dataset.default || '';
         let limit = STEP;
 
@@ -82,6 +86,12 @@
             matching.slice(0, limit).forEach((card) => { card.hidden = false; });
             chips.forEach((chip) => chip.setAttribute('aria-pressed', String(chip.dataset.filter === category)));
             count.textContent = models(matching.length);
+            const active = chips.find((chip) => chip.dataset.filter === category);
+            if (sectionLink && active) {
+                // У каждой категории есть своя страница со всеми моделями
+                sectionLink.href = active.href;
+                sectionLink.textContent = category ? `Раздел «${active.textContent.trim()}» целиком` : 'Все разделы каталога';
+            }
             const left = matching.length - limit;
             more.hidden = left <= 0;
             if (left > 0) more.textContent = `Показать ещё ${Math.min(STEP, left)}`;
@@ -93,27 +103,39 @@
             render();
         };
 
-        chips.forEach((chip) => chip.addEventListener('click', () => select(chip.dataset.filter)));
+        // Чипы — ссылки на страницы категорий; здесь они фильтруют каталог без перехода
+        chips.forEach((chip) => {
+            chip.addEventListener('click', (event) => {
+                if (!plainClick(event)) return;
+                event.preventDefault();
+                select(chip.dataset.filter);
+            });
+            chip.addEventListener('keydown', (event) => {
+                if (event.key !== ' ') return;
+                event.preventDefault();
+                select(chip.dataset.filter);
+            });
+        });
 
         more.addEventListener('click', () => {
             limit += STEP;
             render();
         });
 
-        // Строки категорий над каталогом и ссылки вида ?category=fire_gates#catalog
-        $$('[data-category-link]').forEach((link) => {
-            link.addEventListener('click', (event) => {
-                event.preventDefault();
-                select(link.dataset.categoryLink);
-                catalog.scrollIntoView();
-            });
-        });
-
+        // Старые ссылки вида /?category=fire_gates#catalog
         const fromUrl = new URLSearchParams(location.search).get('category');
         if (fromUrl && chips.some((chip) => chip.dataset.filter === fromUrl)) {
             category = fromUrl;
         }
         render();
+    }
+
+    /* --- Страница категории: выбранный раздел виден в ряду чипов ---------- */
+
+    const currentChip = $('.chips [aria-current="page"]');
+    if (currentChip) {
+        const row = currentChip.parentElement;
+        row.scrollLeft = currentChip.offsetLeft - row.offsetLeft - 16;
     }
 
     /* --- Окно товара ------------------------------------------------------- */
@@ -128,6 +150,7 @@
             price: $('[data-pd-price]', productDialog),
             specs: $('[data-pd-specs]', productDialog),
             order: $('[data-pd-order]', productDialog),
+            link: $('[data-pd-link]', productDialog),
         };
         const cache = new Map();
 
@@ -143,11 +166,14 @@
             parts.specs.innerHTML = product.description;
             parts.specs.parentElement.hidden = !parts.specs.textContent.trim();
             parts.order.dataset.order = product.title;
+            parts.link.href = product.url;
         };
 
         document.addEventListener('click', async (event) => {
             const trigger = event.target.closest('[data-product]');
-            if (!trigger) return;
+            if (!trigger || !plainClick(event)) return;
+            // Карточка — ссылка на страницу товара; окно открываем поверх, без перехода
+            event.preventDefault();
             const id = trigger.dataset.product;
             try {
                 if (!cache.has(id)) {
@@ -159,8 +185,9 @@
                 productDialog.showModal();
                 productDialog.scrollTop = 0;
             } catch (error) {
-                // Карточку не удалось загрузить — ведём сразу к заявке
-                orderProduct(trigger.dataset.title || '');
+                // Окно не удалось загрузить — открываем страницу товара
+                if (trigger.href) location.href = trigger.href;
+                else orderProduct(trigger.dataset.title || '');
             }
         });
     }

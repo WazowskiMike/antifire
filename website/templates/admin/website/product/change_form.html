@@ -1,0 +1,13 @@
+{% extends "admin/change_form.html" %}
+
+{% block object-tools-items %}
+{% if has_add_permission %}
+<li>
+    <form method="post" action="{% url 'admin:website_product_copy' original.pk %}" class="af-tool-form">
+        {% csrf_token %}
+        <button type="submit" title="Новый товар с теми же фото, ценой и характеристиками">Создать копию</button>
+    </form>
+</li>
+{% endif %}
+{{ block.super }}
+{% endblock %}

@@ -1,0 +1,94 @@
+{% extends "base.html" %}
+{% load static %}
+{% block title %}{{ page_title }}{% endblock title %}
+{% block og_title %}{{ product.title }}{% endblock og_title %}
+{% block description %}{{ page_description }}{% endblock description %}
+{% block og_description %}{{ page_description }}{% endblock og_description %}
+{% block head %}<script type="application/ld+json">{{ product_ld|safe }}</script>{% endblock head %}
+{% block content %}
+
+<section class="page-head page-head--product">
+    <div class="container">
+        <ol class="crumbs">
+            <li><a href="{% url 'index' %}">Главная</a></li>
+            <li><a href="{% url 'catalog' %}">Каталог</a></li>
+            <li><a href="{{ category_url }}">{{ category_label }}</a></li>
+            <li aria-current="page">{{ product.title|truncatewords:6 }}</li>
+        </ol>
+
+        <div class="item">
+            <a class="item__photo" href="{{ product.photo.url }}" data-lightbox="product" data-caption="{{ product.title }}">
+                <img src="{{ product.photo.url }}" alt="{{ product.title }}">
+            </a>
+
+            <div class="item__main">
+                <h1 class="item__title">{{ product.title }}</h1>
+                <div class="item__meta">
+                    <span class="item__price">{{ price }}</span>
+                    {% if product.rating %}<span class="plate">{{ product.rating }}</span>{% endif %}
+                </div>
+                <p class="item__note">Цена указана «от» — итог зависит от размера проёма, остекления и фурнитуры. Точную сумму назовём после бесплатного замера.</p>
+                <div class="item__actions">
+                    <button class="btn btn--red" type="button" data-order="{{ product.title }}">Заказать</button>
+                    <a class="item__phone" href="tel:{{ site.phones.0.tel }}">{{ site.phones.0.display }}</a>
+                </div>
+
+                <dl class="item__facts">
+                    <div>
+                        <dt>Раздел</dt>
+                        <dd><a class="text-link" href="{{ category_url }}">{{ category_label }}</a></dd>
+                    </div>
+                    {% if product.rating %}
+                    <div>
+                        <dt>Предел огнестойкости</dt>
+                        <dd>{{ product.rating }} — <a class="text-link" href="{% url 'index' %}#marking">как читать маркировку</a></dd>
+                    </div>
+                    {% endif %}
+                    {% if made_in_24h %}
+                    <div>
+                        <dt>Изготовление</dt>
+                        <dd>За 24 часа по вашим размерам, производство в Москве</dd>
+                    </div>
+                    {% endif %}
+                    <div>
+                        <dt>Замер</dt>
+                        <dd>Бесплатно: замерщик приедет на объект и снимет размеры проёма</dd>
+                    </div>
+                    <div>
+                        <dt>Доставка</dt>
+                        <dd>По России за 2–7 рабочих дней, по Московской области бесплатно — <a class="text-link" href="{% url 'delivery' %}">доставка и монтаж</a></dd>
+                    </div>
+                </dl>
+            </div>
+        </div>
+    </div>
+</section>
+
+{% if has_description %}
+<section class="section">
+    <div class="container">
+        <div class="section__head">
+            <h2 class="h2">Характеристики</h2>
+        </div>
+        <div class="prose">{{ product.description|safe }}</div>
+    </div>
+</section>
+{% endif %}
+
+{% if related %}
+<section class="section section--surface">
+    <div class="container">
+        <div class="section__head">
+            <h2 class="h2">Другие модели раздела</h2>
+            <a class="text-link" href="{{ category_url }}">{{ category_label }}: {{ category_count }} {{ category_count_word }}</a>
+        </div>
+        <div class="products">
+            {% for product in related %}
+            {% include "_product_card.html" %}
+            {% endfor %}
+        </div>
+    </div>
+</section>
+{% endif %}
+
+{% endblock content %}

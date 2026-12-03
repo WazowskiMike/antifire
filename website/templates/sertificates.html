@@ -1,6 +1,7 @@
 {% extends "base.html" %}
-{% load static %}
+{% load static thumbs %}
 {% block title %}Сертификаты на противопожарные двери, ворота и люки{% endblock title %}
+{% block og_title %}Сертификаты на противопожарные двери, ворота и люки{% endblock og_title %}
 {% block description %}Сертификаты пожарной безопасности на двери, ворота, люки и алюминиевые конструкции, протоколы испытаний и лицензия на монтажные работы.{% endblock description %}
 {% block content %}
 
@@ -10,7 +11,7 @@
             <li><a href="{% url 'index' %}">Главная</a></li>
             <li aria-current="page">Сертификаты</li>
         </ol>
-        <h1 class="h1">Сертификаты и лицензии</h1>
+        <h1 class="h1">Сертификаты на противопожарные двери</h1>
         <p class="lede">Каждое изделие сертифицировано на соответствие требованиям пожарной безопасности. Копии документов передаём вместе с дверью — они понадобятся при проверке пожарной инспекции.</p>
     </div>
 </section>
@@ -28,7 +29,7 @@
         <div class="docs docs--page" id="sertificate-list" data-docs>
             {% for sertificate in sertificates %}
             <a class="doc" href="{{ sertificate.photo.url }}" data-category="{{ sertificate.category }}" data-lightbox="docs" data-caption="{{ sertificate.title|default:'' }}">
-                <span class="doc__sheet"><img src="{{ sertificate.photo.url }}" alt="{{ sertificate.title|default:'Сертификат' }}" loading="lazy"></span>
+                <span class="doc__sheet"><img src="{{ sertificate.photo|thumb:400 }}" alt="{{ sertificate.title|default:'Сертификат' }}" loading="lazy"></span>
                 {% if sertificate.title %}<span class="doc__title">{{ sertificate.title }}</span>{% endif %}
             </a>
             {% endfor %}
