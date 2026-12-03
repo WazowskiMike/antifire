@@ -1,0 +1,50 @@
+<section class="lead" id="lead">
+    <div class="container lead__inner">
+        <div class="lead__text">
+            <h2 class="h2">Бесплатный замер и расчёт стоимости</h2>
+            <p>Оставьте номер — перезвоним, ответим на вопросы и договоримся о времени замера. Выезд замерщика бесплатный и ни к чему вас не обязывает.</p>
+            <ul class="lead__contacts">
+                {% for phone in site.phones %}
+                <li><a class="lead__phone" href="tel:{{ phone.tel }}">{{ phone.display }}</a></li>
+                {% endfor %}
+                <li class="lead__messengers">
+                    <a href="{{ site.whatsapp }}"><svg class="icon"><use href="#i-chat"/></svg>WhatsApp</a>
+                    <a href="{{ site.telegram }}"><svg class="icon"><use href="#i-send"/></svg>Telegram</a>
+                </li>
+                <li>{{ site.hours }}</li>
+            </ul>
+        </div>
+
+        <div class="lead__card">
+            {% if lead_status == 'sent' %}
+            <div class="lead-done" role="status">
+                <h3 class="h3">Заявка отправлена</h3>
+                <p>Перезвоним вам в рабочее время: {{ site.hours|lower }}.</p>
+            </div>
+            {% else %}
+            <form class="lead-form" method="post" action="#lead" data-lead-form>
+                {% csrf_token %}
+                <input type="hidden" name="product" value="" data-lead-product>
+                <p class="lead-form__product" data-lead-product-note hidden></p>
+                <div class="field">
+                    <label for="lead-name">Имя</label>
+                    <input type="text" id="lead-name" name="name" autocomplete="name" required>
+                </div>
+                <div class="field">
+                    <label for="lead-phone">Телефон</label>
+                    <input type="tel" id="lead-phone" name="phone" autocomplete="tel" inputmode="tel" placeholder="+7" required>
+                </div>
+                <p class="lead-form__error" data-lead-error role="alert" {% if lead_status != 'error' %}hidden{% endif %}>
+                    Не получилось отправить заявку. Позвоните нам: <a href="tel:{{ site.phones.0.tel }}">{{ site.phones.0.display }}</a>
+                </p>
+                <button class="btn btn--red btn--wide" type="submit">Отправить заявку</button>
+                <p class="lead-form__consent">Отправляя заявку, вы соглашаетесь с <a href="{% url 'privacy' %}">политикой конфиденциальности</a>.</p>
+            </form>
+            <div class="lead-done" role="status" data-lead-done hidden>
+                <h3 class="h3">Заявка отправлена</h3>
+                <p>Перезвоним вам в рабочее время: {{ site.hours|lower }}.</p>
+            </div>
+            {% endif %}
+        </div>
+    </div>
+</section>

@@ -1,556 +1,422 @@
 {% extends "base.html" %}
 {% load static %}
-{% block title %}Противопожарные двери - Главная{% endblock title %}
+{% block title %}Противопожарные двери в Москве — производство по вашим размерам за 24 часа{% endblock title %}
 {% block content %}
-<div class="fire-hero container-fluid py-3">
-    <div class="row">
-        <div class="col-12">
-            <div class="row">
-                <div class="col-12 d-flex justify-content-center">
-                    <h1 class="fw-bold fs-3 text-center">ПРОТИВОПОЖАРНЫЕ ДВЕРИ ПО ИНДВИДУАЛЬНЫМ РАЗМЕРАМ!</h1>
-                </div>
+
+<section class="hero">
+    <div class="container hero__inner">
+        <div class="hero__text">
+            <h1 class="h1">Противопожарные двери по вашим размерам за 24 часа</h1>
+            <p class="lede hero__lede">Производим в Москве двери, ворота и люки с пределом огнестойкости от EI 30 до EI 90. Бесплатно приезжаем на замер, доставляем и монтируем. На каждое изделие выдаём сертификат.</p>
+            <div class="hero__actions">
+                <a class="btn btn--red" href="#lead">Вызвать замерщика бесплатно</a>
+                <a class="hero__phone" href="tel:{{ site.phones.0.tel }}">{{ site.phones.0.display }}</a>
             </div>
-            <div class="row justify-content-center mt-3">
-                <div class="col-12 col-sm-6 col-lg-4 d-flex flex-column justify-content-center align-items-center align-items-sm-start align-items-md-center">
-                    <h2 class="fs-2 fw-bold shadow-text-md">ЗАМЕР  ДВЕРИ</h2>
-                    <h2 class="fs-1 fw-bold shadow-text-md">БЕСПЛАТНО</h2>
-                    <p class="fw-semibold"><img src="{% static "img/icons/verified.svg" %}" alt="Гарантия" class="hero-icon"> Гарантия 2 года</p>
-                    <p class="fw-semibold"><img src="{% static "img/icons/24.svg" %}" alt="24 часа на производство" class="hero-icon-1 me-2">Производство двери за 24 часа !</p>
-                    <a href="tel:+7 (968) 792-22-61" class="btn hero-btn fs-4 fw-bold px-5 mt-3">ПОЗВОНИТЬ</a>
-                </div>
-                <div class="col-12 col-sm-6 col-lg-4 d-flex justify-content-center mt-2 mt-md-0">
-                    <img src="{% static "img/hero-img.png" %}" alt="Двери херо секция" class="hero-img">
-                </div>
-            </div>
-        </div>
-    </div>
-    <img src="{% static "img/avito.png" %}" alt="5 звезд на Авито" class="avito-hero d-none d-md-block">
-</div>
-<div class="container py-3" id="catalog">
-    <div class="row">
-        <div class="col-12">    
-            <p class="fw-bold fs-5 pb-3">Каталог продукции</p>
-        </div>
-    </div>
-    <div class="row justify-content-center">
-        <div class="col-12 col-md-6 col-lg-4 d-flex justify-content-center mt-3 mt-md-0">
-            <div class="row card-theme w-100 h-100 justify-content-between">
-                <div class="col-12 px-0">
-                    <img src="{% static "img/door-1.png" %}" alt="Противопожарные двери" class="card-img">
-                </div>
-                <div class="col-12 py-2 px-4 d-flex flex-column justify-content-between">
-                    <p class="fs-6 text-white fw-semibold">Противопожарные двери</p>
-                    <p class="font-s text-white">Противопожарные двери по вашим размерам за 24 часа</p>
-                    <a href="#products" class="btn my-btn font-s mt-1" data-category="fire_doors">Подробнее</a>
-                </div>
-            </div>
-        </div>
-        <div class="col-12 col-md-6 col-lg-4 d-flex justify-content-center mt-3 mt-md-0">
-            <div class="row card-theme w-100 h-100 justify-content-between">
-                <div class="col-12 px-0">
-                    <img src="{% static "img/door-2.png" %}" alt="Противопожарные двери" class="card-img">
-                </div>
-                <div class="col-12 py-2 px-4 d-flex flex-column justify-content-between">
-                    <p class="fs-6 text-white fw-semibold">Противопожарные ворота</p>
-                    <p class="font-s text-white">Противопожарные ворота по вашим размерам за 24 часа</p>
-                    <a href="#products" class="btn my-btn font-s mt-1" data-category="fire_gates">Подробнее</a>
-                </div>
-            </div>
-        </div>
-        <div class="col-12 col-md-6 col-lg-4 d-flex justify-content-center mt-3 mt-lg-0">
-            <div class="row card-theme w-100 h-100 justify-content-between">
-                <div class="col-12 px-0">
-                    <img src="{% static "img/door-3.png" %}" alt="Противопожарные двери" class="card-img">
-                </div>
-                <div class="col-12 py-2 px-4 d-flex flex-column justify-content-between">
-                    <p class="fs-6 text-white fw-semibold">Противопожарные люки</p>
-                    <p class="font-s text-white">Противопожарные люки по вашим размерам за 24 часа</p>
-                    <a href="#products" class="btn my-btn font-s mt-1" data-category="fire_hatches">Подробнее</a>
-                </div>
-            </div>
-        </div>
-    </div>
-</div>
-<div class="container-fluid mb-1">
-    <div class="row">
-        <div class="col-12 contact-col py-4">
-            <div class="container">
-                <div class="row">
-                    <div class="col-12">
-                        <div class="row align-items-center justify-content-between">
-                            <div class="col-12 col-lg-auto d-flex justify-content-center">
-                                <p class="fs-3 text-white fw-semibold">Запишись на замер!</p>
-                            </div>
-                            <div class="col-12 col-lg-auto d-flex justify-content-center mt-2 mt-lg-0 flex-column">
-                                <a href="tel:+7 (968) 792-22-61" class="btn card-btn fw-bold px-3"><i class="fa-solid fa-phone me-2"></i>+7 (968) 792-22-61</a>
-                                <a href="tel:+7 (495) 226-28-02" class="btn card-btn fw-bold px-3 mt-2"><i class="fa-solid fa-phone"></i>+7 (495) 226-28-02</a>
-                            </div>
-                            <div class="col-12 col-lg-auto d-flex justify-content-center mt-2 mt-lg-0">
-                                <a href="#" class="btn card-btn fw-bold px-3"><i class="fa-brands fa-telegram me-2"></i>Telegram</a>
-                            </div>
-                            <div class="col-12 col-lg-auto d-flex justify-content-center mt-2 mt-lg-0">
-                                <a href="https://wa.me/89687922261" class="btn card-btn fw-bold px-3"><i class="fa-brands fa-whatsapp me-2"></i></i>WhatsApp</a>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-            </div>
-        </div>
-    </div>
-</div>
-<div class="container py-3" id="products">
-    <!-- Фильтры -->
-    <div class="row">
-        <div class="col-12 d-block d-lg-none mb-3">
-            <div class="filters-swiper py-2">
-                <div class="swiper-wrapper">
-                    <button class="filter-btn py-2 text-center fw-medium me-2 reset-filter" data-category="">
-                        Сбросить фильтры
-                    </button>
-                    <button class="filter-btn py-2 text-center fw-medium me-2 reset-filter active" data-category="fire_doors">
-                        Противопожарные двери
-                    </button>
-                    <button class="filter-btn py-2 text-center fw-medium me-2 reset-filter" data-category="fire_gates">
-                        Противопожарные ворота
-                    </button>
-                    <button class="filter-btn py-2 text-center fw-medium me-2 reset-filter" data-category="fire_hatches">
-                        Противопожарные люки
-                    </button>
-                    <button class="filter-btn py-2 text-center fw-medium me-2 reset-filter" data-category="hidden_doors">
-                        Скрытые двери
-                    </button>
-                    <button class="filter-btn py-2 text-center fw-medium me-2 reset-filter" data-category="ultra_clear_structures">
-                        Сверхпрозрачные конструкции
-                    </button>
-                    <button class="filter-btn py-2 text-center fw-medium me-2 reset-filter" data-category="technical_products">
-                        Технические изделия
-                    </button>
-                    <button class="filter-btn py-2 text-center fw-medium me-2 reset-filter" data-category="aluminum_structures">
-                        Алюминиевые конструкции
-                    </button>
-                </div>
-            </div>
-        </div>
-        <div class="col-12 col-lg-4 filters py-2 d-none d-lg-block">
-            <button class="filter-btn w-100 py-2 text-center fw-medium mb-2 reset-filter" data-category="">
-                Сбросить фильтры
-            </button>
-            <button class="filter-btn w-100 py-2 text-center fw-medium mb-2 active" data-category="fire_doors">
-                Противопожарные двери
-            </button>
-            <button class="filter-btn w-100 py-2 text-center fw-medium mb-2" data-category="fire_gates">
-                Противопожарные ворота
-            </button>
-            <button class="filter-btn w-100 py-2 text-center fw-medium mb-2" data-category="fire_hatches">
-                Противопожарные люки
-            </button>
-            <button class="filter-btn w-100 py-2 text-center fw-medium mb-2" data-category="hidden_doors">
-                Скрытые двери
-            </button>
-            <button class="filter-btn w-100 py-2 text-center fw-medium mb-2" data-category="ultra_clear_structures">
-                Сверхпрозрачные конструкции
-            </button>
-            <button class="filter-btn w-100 py-2 text-center fw-medium mb-2" data-category="technical_products">
-                Технические изделия
-            </button>
-            <button class="filter-btn w-100 py-2 text-center fw-medium" data-category="aluminum_structures">
-                Алюминиевые конструкции
-            </button>
         </div>
 
-        <!-- Товары -->
-        <div class="col-12 col-lg-8">
-            <div class="row" id="product-list">
-                {% for product in products %}
-                <div class="col-12 col-lg-4 col-xl-3 mt-2 h-100">
-                    <div class="card product-card mb-3 h-100" style="width: 100%;">
-                        <img src="{{ product.photo.url }}" class="card-img-top p-2" alt="{{ product.title }}">
-                        <div class="card-body d-flex flex-column">
-                            <h5 class="fs-6 fw-light flex-grow-1 product-title">{{ product.title }}</h5>
-                            <p class="card-text fw-semibold">от {{ product.price }} {% if product.category == 'fire_hatches' or product.category == 'hidden_doors' or product.category == 'ultra_clear_structures'%}Р.{% else %}Р./м2{% endif %}</p>
-                            <button onclick="moveToForm()" class="btn card-btn fw-bold px-3 mt-2">Заказать</button>
-                            <button class="btn btn-secondary fw-bold px-3 mt-2" onclick="openModal('{{ product.id }}', '{{ product.title }}', '{{ product.description|escapejs }}', '{{ product.photo.url }}', '{{ product.price }}')">Подробнее</button>
-                        </div>
+        <div class="hero__stage" data-door>
+            <svg class="door" viewBox="0 0 400 590" role="img" aria-label="Чертёж противопожарной двери с размерами 850 на 2050 миллиметров">
+                <defs>
+                    <linearGradient id="door-sheen" x1="0" x2="1" y1="0" y2="0">
+                        <stop offset="0" stop-color="#fff" stop-opacity=".16"/>
+                        <stop offset=".45" stop-color="#fff" stop-opacity="0"/>
+                        <stop offset="1" stop-color="#000" stop-opacity=".14"/>
+                    </linearGradient>
+                </defs>
+
+                <!-- размерные линии -->
+                <path class="door__dim" d="M70 64V22M290 64V22M294 70h62M294 558h62"/>
+                <path class="door__dim door__dim--draw" d="M70 32h220"/>
+                <path class="door__dim door__dim--draw" d="M346 70v488"/>
+                <path class="door__dim" d="M65 37l10-10M285 37l10-10M341 75l10-10M341 563l10-10"/>
+                <text class="door__dim-text" x="180" y="22" text-anchor="middle">850 мм</text>
+                <text class="door__dim-text" x="372" y="314" text-anchor="middle" transform="rotate(-90 372 314)">2050 мм</text>
+
+                <!-- пол -->
+                <path class="door__dim" d="M24 558h300" stroke-width="1.5"/>
+
+                <!-- коробка и полотно -->
+                <rect class="door__frame" x="70" y="70" width="220" height="488"/>
+                <rect class="door__leaf" x="82" y="82" width="196" height="468"/>
+                <rect x="82" y="82" width="196" height="468" fill="url(#door-sheen)"/>
+
+                <!-- петли -->
+                <rect class="door__hw" x="64" y="128" width="8" height="34" rx="1"/>
+                <rect class="door__hw" x="64" y="298" width="8" height="34" rx="1"/>
+                <rect class="door__hw" x="64" y="468" width="8" height="34" rx="1"/>
+
+                <!-- ручка и замок -->
+                <rect class="door__hw" x="248" y="298" width="15" height="62" rx="2"/>
+                <rect class="door__hw" x="214" y="309" width="44" height="10" rx="5"/>
+                <circle cx="255.5" cy="344" r="3" fill="#8D969C"/>
+
+                <!-- шильдик с пределом огнестойкости -->
+                <rect x="104" y="106" width="84" height="42" rx="2" fill="#E3E6E8" stroke="#8D969C"/>
+                <circle cx="110" cy="112" r="1.6" fill="#8D969C"/>
+                <circle cx="182" cy="112" r="1.6" fill="#8D969C"/>
+                <circle cx="110" cy="142" r="1.6" fill="#8D969C"/>
+                <circle cx="182" cy="142" r="1.6" fill="#8D969C"/>
+                <text class="door__plate-text" x="146" y="136" text-anchor="middle" data-door-plate>EI 60</text>
+            </svg>
+
+            <div class="config">
+                <div class="config__row">
+                    <span class="config__label" id="ei-label">Предел огнестойкости</span>
+                    <div class="segmented" role="group" aria-labelledby="ei-label">
+                        <button type="button" data-ei="30" aria-pressed="false">EI 30</button>
+                        <button type="button" data-ei="60" aria-pressed="true">EI 60</button>
+                        <button type="button" data-ei="90" aria-pressed="false">EI 90</button>
                     </div>
                 </div>
-                {% endfor %}
+                <div class="config__row">
+                    <span class="config__label" id="ral-label" data-ral-name>RAL 3000, огненно-красный</span>
+                    <div class="swatches" role="group" aria-label="Цвет двери">
+                        <button class="swatch" type="button" style="--swatch:#A72920" data-ral="3000" data-color="#A72920" data-hw="#1C2024" data-name="огненно-красный" aria-pressed="true" aria-label="RAL 3000, огненно-красный"></button>
+                        <button class="swatch" type="button" style="--swatch:#C5C9C7" data-ral="7035" data-color="#C5C9C7" data-hw="#1C2024" data-name="светло-серый" aria-pressed="false" aria-label="RAL 7035, светло-серый"></button>
+                        <button class="swatch" type="button" style="--swatch:#F4F4EE" data-ral="9016" data-color="#F4F4EE" data-hw="#1C2024" data-name="транспортный белый" aria-pressed="false" aria-label="RAL 9016, транспортный белый"></button>
+                        <button class="swatch" type="button" style="--swatch:#1B4B8C" data-ral="5005" data-color="#1B4B8C" data-hw="#C9CFD3" data-name="сигнальный синий" aria-pressed="false" aria-label="RAL 5005, сигнальный синий"></button>
+                        <button class="swatch" type="button" style="--swatch:#45322E" data-ral="8017" data-color="#45322E" data-hw="#C9CFD3" data-name="шоколадно-коричневый" aria-pressed="false" aria-label="RAL 8017, шоколадно-коричневый"></button>
+                        <button class="swatch" type="button" style="--swatch:#383E42" data-ral="7016" data-color="#383E42" data-hw="#C9CFD3" data-name="антрацитово-серый" aria-pressed="false" aria-label="RAL 7016, антрацитово-серый"></button>
+                    </div>
+                </div>
+                <p class="config__note" data-ei-note aria-live="polite">EI 60: дверь сдерживает огонь и жар 60 минут.</p>
             </div>
         </div>
     </div>
-</div>
-<div id="product-modal" class="modal" style="display: none; position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(0, 0, 0, 0.8); z-index: 10500; flex-grow: 1; overflow-y: auto; overflow-x: hidden;">
-    <div class="modal-content" style="position: relative; background: white; width: 90%; height: 90%; margin: auto; top: 5%; padding: 20px; overflow: auto;">
-        <span class="close display-2 fw-semibold" onclick="closeModal()" style="position: absolute; top: -10px; right: 20px; cursor: pointer; background-color:rgba(255, 255, 255, 0.624);">&times;</span>
-        <div id="modal-body">
-            <div class="container">
-                <div class="row justify-content-center">
-                    <div class="col-12 col-md-8 col-lg-6">
-                        <img id="modal-image" src="" alt="Product Image" style="width: 100%; max-height: 400px; object-fit: contain;">
-                    </div>
-                    <div class="col-12 col-lg-6 d-flex flex-column justify-content-center">
-                        <h2 id="modal-title" class="mt-4 mb-3"></h2>
-                        <div class="">
-                            <p id="price" class="fw-semibold fs-4 mb-1"></p>
-                            <button onclick="moveToForm()" class="btn btn-modal-product px-5">Заказать</button>
-                        </div>
+</section>
+
+<section class="facts" aria-label="Коротко о главном">
+    <ul class="container facts__list">
+        <li class="facts__item">
+            <strong>Замер бесплатно</strong>
+            <span>Замерщик приедет на объект и снимет размеры проёма</span>
+        </li>
+        <li class="facts__item">
+            <strong>Гарантия {{ site.warranty }}</strong>
+            <span>На двери. На монтаж — отдельная гарантия {{ site.warranty_install }}</span>
+        </li>
+        <li class="facts__item">
+            <strong>5,0 на Авито</strong>
+            <span>Рейтинг продавца по отзывам покупателей</span>
+        </li>
+        <li class="facts__item">
+            <strong>Без выходных</strong>
+            <span>Принимаем заявки каждый день с 9:00 до 21:00</span>
+        </li>
+    </ul>
+</section>
+
+<section class="section" id="ranges">
+    <div class="container">
+        <div class="section__head">
+            <div>
+                <h2 class="h2">Что мы производим</h2>
+                <p class="lede">Цены указаны «от» — итог зависит от размера проёма, остекления и фурнитуры. Точную сумму назовём после замера.</p>
+            </div>
+        </div>
+        <div class="ranges">
+            {% for category in categories %}
+            <a class="range" href="?category={{ category.key }}#catalog" data-category-link="{{ category.key }}">
+                <img class="range__photo" src="{{ category.photo.url }}" alt="" loading="lazy">
+                <span>
+                    <span class="range__name">{{ category.label }}</span>
+                    <span class="range__note">{{ category.note }}</span>
+                </span>
+                <span class="range__count">{{ category.count }} {{ category.count_word }}</span>
+                <span class="range__price">от {{ category.min_price }} {{ category.unit }}</span>
+                <svg class="icon" aria-hidden="true"><use href="#i-right"/></svg>
+            </a>
+            {% endfor %}
+        </div>
+    </div>
+</section>
+
+<section class="section section--surface" id="catalog" data-catalog data-default="{{ default_category }}">
+    <div class="container">
+        <div class="section__head">
+            <h2 class="h2">Каталог</h2>
+            <p class="catalog__count" data-catalog-count aria-live="polite"></p>
+        </div>
+
+        <div class="chips" role="group" aria-label="Категория">
+            <button class="chip" type="button" data-filter="" aria-pressed="false">Все изделия</button>
+            {% for category in categories %}
+            <button class="chip" type="button" data-filter="{{ category.key }}" aria-pressed="{% if category.key == default_category %}true{% else %}false{% endif %}">{{ category.label }}</button>
+            {% endfor %}
+        </div>
+
+        <div class="products" id="product-list">
+            {% for product in products %}
+            <article class="product" data-category="{{ product.category }}" {% if not product.is_initial %}hidden{% endif %}>
+                <button class="product__photo" type="button" data-product="{{ product.id }}" data-title="{{ product.title }}" aria-label="Подробнее: {{ product.title }}">
+                    <img src="{{ product.photo.url }}" alt="{{ product.title }}" loading="lazy">
+                    {% if product.rating %}<span class="plate">{{ product.rating }}</span>{% endif %}
+                </button>
+                <div class="product__body">
+                    <h3 class="product__title">{{ product.title }}</h3>
+                    <p class="product__price">от {{ product.price_display }} {{ product.price_unit }}</p>
+                    <div class="product__actions">
+                        <button class="btn btn--ghost btn--small" type="button" data-product="{{ product.id }}" data-title="{{ product.title }}">Подробнее</button>
+                        <button class="btn btn--red btn--small" type="button" data-order="{{ product.title }}">Заказать</button>
                     </div>
                 </div>
-                <div class="row mt-4">
-                    <div class="col-12">
-                        <p class="fw-semibold fs-4 mb-2">Характеристики:</p>
-                        <span id="modal-description"></span>
-                    </div>
-                </div>
+            </article>
+            {% endfor %}
+        </div>
+
+        <div class="catalog__more">
+            <button class="btn btn--ghost" type="button" data-catalog-more>Показать ещё 8</button>
+        </div>
+    </div>
+    <noscript><style>.product[hidden] { display: flex !important; } [data-catalog-more] { display: none; }</style></noscript>
+</section>
+
+<dialog class="product-dialog" id="product-dialog" aria-labelledby="product-dialog-title">
+    <button class="icon-btn product-dialog__close" type="button" data-dialog-close aria-label="Закрыть">
+        <svg class="icon"><use href="#i-close"/></svg>
+    </button>
+    <div class="product-dialog__inner">
+        <div class="product-dialog__photo">
+            <img src="" alt="" data-pd-photo>
+        </div>
+        <div>
+            <p class="product-dialog__category" data-pd-category></p>
+            <h2 class="product-dialog__title" id="product-dialog-title" data-pd-title></h2>
+            <div class="product-dialog__meta">
+                <span class="product-dialog__price" data-pd-price></span>
+                <span class="plate" data-pd-rating></span>
+            </div>
+            <button class="btn btn--red product-dialog__order" type="button" data-pd-order data-order="">Заказать эту модель</button>
+            <div class="product-dialog__specs">
+                <h3 class="h3">Характеристики</h3>
+                <div class="prose prose--compact" data-pd-specs></div>
             </div>
         </div>
     </div>
-</div>
+</dialog>
 
-
-<div class="container-fluid contact-col py-3">
-    <div class="row">
-        <div class="col-12">
-            <div class="container">
-                <div class="row pb-3 justify-content-between">
-                    <div class="col-auto">
-                        <p class="fw-bold fs-5 text-white">Галерея</p>
-                    </div>
-                    <div class="col-auto d-flex align-items-center">
-                        <a href="{% url 'galery' %}" class="text-white text-center underline fw-semibold">Больше фото<i class="fa-solid fa-arrow-right ms-2"></i></a>
-                    </div>
-                </div>
-                <div class="row d-none d-lg-flex desctop-carousel py-3">
-                    <div class="col-12">
-                        <div id="carouselExampleDarkDesctop" class="carousel carousel-dark slide carousel-fade">
-                            <div class="carousel-indicators">
-                                <button type="button" data-bs-target="#carouselExampleDarkDesctop" data-bs-slide-to="0" class="active" aria-current="true" aria-label="Slide 1"></button>
-                                <button type="button" data-bs-target="#carouselExampleDarkDesctop" data-bs-slide-to="1" aria-label="Slide 2"></button>
-                                <button type="button" data-bs-target="#carouselExampleDarkDesctop" data-bs-slide-to="2" aria-label="Slide 3"></button>
-                            </div>
-                            <div class="carousel-inner contain">
-                                <div class="carousel-item active" data-bs-interval="10000">
-                                    <div class="container">
-                                        <div class="row">
-                                            <!-- Изображения для открытия в модальном окне -->
-                                            <div class="col-4">
-                                                <a href="#" data-bs-toggle="modal" data-bs-target="#galleryModal" data-bs-slide-to="0">
-                                                    <img src="{% static 'img/d1.jpeg' %}" alt="Противопожарные двери" class="card-img">
-                                                </a>
-                                            </div>
-                                            <div class="col-4">
-                                                <a href="#" data-bs-toggle="modal" data-bs-target="#galleryModal" data-bs-slide-to="1">
-                                                    <img src="{% static 'img/d2.jpeg' %}" alt="Противопожарные двери" class="card-img">
-                                                </a>
-                                            </div>
-                                            <div class="col-4">
-                                                <a href="#" data-bs-toggle="modal" data-bs-target="#galleryModal" data-bs-slide-to="2">
-                                                    <img src="{% static 'img/d3.jpeg' %}" alt="Противопожарные двери" class="card-img">
-                                                </a>
-                                            </div>
-                                        </div>
-                                    </div>
-                                </div>
-                                <div class="carousel-item" data-bs-interval="10000">
-                                    <div class="container">
-                                        <div class="row">
-                                            <div class="col-4">
-                                                <a href="#" data-bs-toggle="modal" data-bs-target="#galleryModal" data-bs-slide-to="3">
-                                                    <img src="{% static 'img/d4.jpeg' %}" alt="Противопожарные двери" class="card-img">
-                                                </a>
-                                            </div>
-                                            <div class="col-4">
-                                                <a href="#" data-bs-toggle="modal" data-bs-target="#galleryModal" data-bs-slide-to="4">
-                                                    <img src="{% static 'img/d5.jpeg' %}" alt="Противопожарные двери" class="card-img">
-                                                </a>
-                                            </div>
-                                            <div class="col-4">
-                                                <a href="#" data-bs-toggle="modal" data-bs-target="#galleryModal" data-bs-slide-to="5">
-                                                    <img src="{% static 'img/d6.jpeg' %}" alt="Противопожарные двери" class="card-img">
-                                                </a>
-                                            </div>
-                                        </div>
-                                    </div>
-                                </div>
-                                <div class="carousel-item" data-bs-interval="10000">
-                                    <div class="container">
-                                        <div class="row">
-                                            <div class="col-4">
-                                                <a href="#" data-bs-toggle="modal" data-bs-target="#galleryModal" data-bs-slide-to="6">
-                                                    <img src="{% static 'img/d7.jpeg' %}" alt="Противопожарные двери" class="card-img">
-                                                </a>
-                                            </div>
-                                            <div class="col-4">
-                                                <a href="#" data-bs-toggle="modal" data-bs-target="#galleryModal" data-bs-slide-to="7">
-                                                    <img src="{% static 'img/d8.jpeg' %}" alt="Противопожарные двери" class="card-img">
-                                                </a>
-                                            </div>
-                                            <div class="col-4">
-                                                <a href="#" data-bs-toggle="modal" data-bs-target="#galleryModal" data-bs-slide-to="8">
-                                                    <img src="{% static 'img/d9.jpeg' %}" alt="Противопожарные двери" class="card-img">
-                                                </a>
-                                            </div>
-                                        </div>
-                                    </div>
-                                </div>
-                            </div>
-                            <button class="carousel-control-prev justify-content-start" type="button" data-bs-target="#carouselExampleDarkDesctop" data-bs-slide="prev">
-                                <span class="carousel-control-prev-icon" aria-hidden="true"></span>
-                                <span class="visually-hidden">Previous</span>
-                            </button>
-                            <button class="carousel-control-next justify-content-end" type="button" data-bs-target="#carouselExampleDarkDesctop" data-bs-slide="next">
-                                <span class="carousel-control-next-icon" aria-hidden="true"></span>
-                                <span class="visually-hidden">Next</span>
-                            </button>
-                        </div>
-                    </div>
-                </div>
-                <div class="row d-flex d-lg-none">
-                    <div class="col-12">
-                        <div id="carouselExampleDarkMobile" class="carousel carousel-dark slide carousel-slide">
-                            <div class="carousel-inner contain">
-                                <div class="carousel-item active" data-bs-interval="10000">
-                                    <img src="{% static 'img/d1.jpeg' %}" alt="Противопожарные двери" class="card-img">
-                                </div>
-                                <div class="carousel-item" data-bs-interval="10000">
-                                    <img src="{% static 'img/d2.jpeg' %}" alt="Противопожарные двери" class="card-img">
-                                </div>
-                                <div class="carousel-item" data-bs-interval="10000">
-                                    <img src="{% static 'img/d3.jpeg' %}" alt="Противопожарные двери" class="card-img">
-                                </div>
-                                <div class="carousel-item" data-bs-interval="10000">
-                                    <img src="{% static 'img/d4.jpeg' %}" alt="Противопожарные двери" class="card-img">
-                                </div>
-                                <div class="carousel-item" data-bs-interval="10000">
-                                    <img src="{% static 'img/d5.jpeg' %}" alt="Противопожарные двери" class="card-img">
-                                </div>
-                                <div class="carousel-item" data-bs-interval="10000">
-                                    <img src="{% static 'img/d6.jpeg' %}" alt="Противопожарные двери" class="card-img">
-                                </div>
-                                <div class="carousel-item" data-bs-interval="10000">
-                                    <img src="{% static 'img/d7.jpeg' %}" alt="Противопожарные двери" class="card-img">
-                                </div>
-                                <div class="carousel-item" data-bs-interval="10000">
-                                    <img src="{% static 'img/d8.jpeg' %}" alt="Противопожарные двери" class="card-img">
-                                </div>
-                                <div class="carousel-item" data-bs-interval="10000">
-                                    <img src="{% static 'img/d9.jpeg' %}" alt="Противопожарные двери" class="card-img">
-                                </div>
-                            </div>
-                            <button class="carousel-control-prev" type="button" data-bs-target="#carouselExampleDarkMobile" data-bs-slide="prev">
-                                <span class="carousel-control-prev-icon" aria-hidden="true"></span>
-                                <span class="visually-hidden">Previous</span>
-                            </button>
-                            <button class="carousel-control-next" type="button" data-bs-target="#carouselExampleDarkMobile" data-bs-slide="next">
-                                <span class="carousel-control-next-icon" aria-hidden="true"></span>
-                                <span class="visually-hidden">Next</span>
-                            </button>
-                        </div>
-                    </div>
-                </div>
+<section class="section" id="marking">
+    <div class="container">
+        <div class="section__head">
+            <div>
+                <h2 class="h2">Как читать маркировку двери</h2>
+                <p class="lede">Буквы — от чего дверь защищает при пожаре, число — сколько минут она это выдерживает. Какой предел нужен вашему помещению, указано в проекте или в предписании пожарного надзора.</p>
             </div>
         </div>
-    </div>
-</div>
-<!-- Модальное окно с каруселью -->
-<div class="modal fade" id="galleryModal" tabindex="-1" aria-labelledby="galleryModalLabel" aria-hidden="true">
-    <div class="modal-dialog modal-dialog-centered modal-lg">
-        <div class="modal-content">
-            <div class="modal-header border-0">
-                <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal" aria-label="Close"></button>
+        <div class="marking">
+            <div class="marking__item">
+                <span class="marking__glyph" aria-hidden="true">E</span>
+                <span class="marking__name">E — целостность</span>
+                <span class="marking__text">Полотно не разрушается и не пропускает пламя.</span>
             </div>
-            <div class="modal-body">
-                <div id="galleryCarousel" class="carousel slide" data-bs-ride="false">
-                    <div class="carousel-inner contain">
-                        <div class="carousel-item active" data-bs-interval="10000">
-                            <img src="{% static 'img/d1.jpeg' %}" alt="Противопожарные двери" class="card-img">
-                        </div>
-                        <div class="carousel-item" data-bs-interval="10000">
-                            <img src="{% static 'img/d2.jpeg' %}" alt="Противопожарные двери" class="card-img">
-                        </div>
-                        <div class="carousel-item" data-bs-interval="10000">
-                            <img src="{% static 'img/d3.jpeg' %}" alt="Противопожарные двери" class="card-img">
-                        </div>
-                        <div class="carousel-item" data-bs-interval="10000">
-                            <img src="{% static 'img/d4.jpeg' %}" alt="Противопожарные двери" class="card-img">
-                        </div>
-                        <div class="carousel-item" data-bs-interval="10000">
-                            <img src="{% static 'img/d5.jpeg' %}" alt="Противопожарные двери" class="card-img">
-                        </div>
-                        <div class="carousel-item" data-bs-interval="10000">
-                            <img src="{% static 'img/d6.jpeg' %}" alt="Противопожарные двери" class="card-img">
-                        </div>
-                        <div class="carousel-item" data-bs-interval="10000">
-                            <img src="{% static 'img/d7.jpeg' %}" alt="Противопожарные двери" class="card-img">
-                        </div>
-                        <div class="carousel-item" data-bs-interval="10000">
-                            <img src="{% static 'img/d8.jpeg' %}" alt="Противопожарные двери" class="card-img">
-                        </div>
-                        <div class="carousel-item" data-bs-interval="10000">
-                            <img src="{% static 'img/d9.jpeg' %}" alt="Противопожарные двери" class="card-img">
-                        </div>
-                    </div>
-                    <button class="carousel-control-prev" type="button" data-bs-target="#galleryCarousel" data-bs-slide="prev">
-                        <span class="carousel-control-prev-icon" aria-hidden="true"></span>
-                        <span class="visually-hidden">Previous</span>
-                    </button>
-                    <button class="carousel-control-next" type="button" data-bs-target="#galleryCarousel" data-bs-slide="next">
-                        <span class="carousel-control-next-icon" aria-hidden="true"></span>
-                        <span class="visually-hidden">Next</span>
-                    </button>
-                </div>
+            <div class="marking__item">
+                <span class="marking__glyph" aria-hidden="true">I</span>
+                <span class="marking__name">I — теплоизоляция</span>
+                <span class="marking__text">Обратная сторона двери не нагревается до опасной температуры.</span>
+            </div>
+            <div class="marking__item">
+                <span class="marking__glyph" aria-hidden="true">W</span>
+                <span class="marking__name">W — тепловое излучение</span>
+                <span class="marking__text">Остеклённая дверь не пропускает жар сквозь стекло.</span>
+            </div>
+            <div class="marking__item">
+                <span class="marking__glyph" aria-hidden="true">S</span>
+                <span class="marking__name">S — дым и газ</span>
+                <span class="marking__text">Притвор уплотнён: дым не проходит в соседнее помещение.</span>
+            </div>
+            <div class="marking__item">
+                <span class="marking__glyph" aria-hidden="true">60</span>
+                <span class="marking__name">60 — минуты</span>
+                <span class="marking__text">Столько времени дверь сохраняет эти свойства в огне.</span>
             </div>
         </div>
+        <p class="marking__ratings">
+            В каталоге:
+            <span class="plate">EI 30</span>
+            <span class="plate">EI 60</span>
+            <span class="plate">EI 90</span>
+            <span class="plate">EIS 60</span>
+            <span class="plate">EIW 60</span>
+            <span class="plate">EIWS 60</span>
+        </p>
     </div>
-</div>
+</section>
 
-<div class="container-fluid py-3">
-    <div class="certificate-slider">
-        {% for certificate in certificates %}
-        <div class="mx-2">
-            <!-- Изображение сертификата -->
-            <img src="{{ certificate.photo.url }}" alt="{{certificate.title}}" class="certificate-img" data-bs-toggle="modal" data-bs-target="#certificateModal" data-img="{{ certificate.photo.url }}">
-        </div>
-        {% endfor %}
-    </div>
-</div>
-
-<!-- Модальное окно -->
-<div class="modal fade" id="certificateModal" tabindex="-1" aria-labelledby="certificateModalLabel" aria-hidden="true">
-  <div class="modal-dialog modal-lg">
-    <div class="modal-content">
-      <div class="modal-header">
-        <h5 class="modal-title" id="certificateModalLabel">Сертификат</h5>
-        <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
-      </div>
-      <div class="modal-body">
-        <!-- Изображение сертификата будет сюда загружено -->
-        <img id="modalImage" src="" class="img-fluid" alt="Certificate">
-      </div>
-    </div>
-  </div>
-</div>
-
-<div class="container-fluid footer-form py-3 mb-3" id="index-form">
-    <div class="row">
-        <div class="col-12">
-            <div class="container">
-                <div class="row justify-content-evenly">
-                    <div class="col-2 d-none d-lg-flex align-items-center">
-                        <img src="{% static "img/logo.png" %}" alt="Лого" class="form-img">
-                    </div>
-                    <div class="col-12 col-lg-6">
-                        <div class="form-footer">
-                            <div class="form-container">
-                                <h3>Оставьте заявку и получите бесплатную консультацию!</h3>
-                                <form action="" method="post">
-                                    {% csrf_token %}
-                                    <div class="form-group">
-                                        <input type="text" id="name" name="name" placeholder=" " required>
-                                        <label for="name">Имя</label>
-                                    </div>
-                                    <div class="form-group">
-                                        <input type="text" id="phone" name="phone" placeholder=" " required>
-                                        <label for="phone">Номер телефона</label>
-                                    </div>
-                                    <div class="mb-3">
-                                        <small class="form-text">
-                                            *Оставляя заявку вы соглашаетесь с <a href="#">политикой конфиденциальности и правилами пользования</a>.
-                                        </small>
-                                    </div>
-                                    <button type="submit">Получить консультацию!</button>
-                                </form>
-                            </div>
-                        </div>
-                    </div>
-                </div>
+<section class="section dark" id="inside">
+    <div class="container">
+        <div class="section__head">
+            <div>
+                <h2 class="h2">Что внутри двери</h2>
+                <p class="lede">Огнестойкость складывается из стали, заполнения и уплотнения. Вот из чего собраны стальные противопожарные двери в каталоге.</p>
             </div>
         </div>
+        <dl class="spec">
+            <div class="spec__row">
+                <dt>Сталь</dt>
+                <dd>Холоднокатаный лист 1–1,5 мм, Новолипецкий металлургический комбинат</dd>
+            </div>
+            <div class="spec__row">
+                <dt>Конструкция</dt>
+                <dd>Коробка из многоконтурного профиля, полотно по технологии «сэндвич»</dd>
+            </div>
+            <div class="spec__row">
+                <dt>Заполнение</dt>
+                <dd>Базальтовая плита «Технониколь»</dd>
+            </div>
+            <div class="spec__row">
+                <dt>Уплотнение</dt>
+                <dd>Термоактивная лента и контур от холодного дыма и сквозняков, Италия</dd>
+            </div>
+            <div class="spec__row">
+                <dt>Замок</dt>
+                <dd>Противопожарный Nemef, Нидерланды</dd>
+            </div>
+            <div class="spec__row">
+                <dt>Петли</dt>
+                <dd>На закрытых подшипниках, Италия</dd>
+            </div>
+            <div class="spec__row">
+                <dt>Отделка</dt>
+                <dd>Грунт под окраску или порошковая окраска по каталогу RAL</dd>
+            </div>
+            <div class="spec__row">
+                <dt>Комплектация</dt>
+                <dd>С порогом или без него, с наличником или без — как удобнее на объекте</dd>
+            </div>
+        </dl>
+        <p class="spec__note">Состав конкретной модели указан в её карточке в каталоге.</p>
     </div>
-</div>
-<script>
-  // Слушаем клик на изображение сертификата
-  document.querySelectorAll('.certificate-img').forEach(img => {
-    img.addEventListener('click', function() {
-      const imageUrl = this.getAttribute('data-img');
-      // Загружаем изображение в модальное окно
-      document.getElementById('modalImage').src = imageUrl;
-    });
-  });
-</script>
-<script>
-    document.addEventListener('DOMContentLoaded', () => {
-        const filterButtons = document.querySelectorAll('.filter-btn');
-        const productList = document.getElementById('product-list');
-        const defaultCategory = 'fire_doors'; // Категория по умолчанию
-    
-        const loadProducts = (category) => {
-            const url = category ? `/filter-products/?category=${category}` : '/filter-products/';
-    
-            fetch(url)
-                .then(response => response.json())
-                .then(data => {
-                    productList.innerHTML = ''; // Очистить список
-    
-                    data.products.forEach(product => {
-                        const productHtml = `
-                            <div class="col-12 col-lg-4 col-xl-3 mt-2 h-100">
-                                <div class="card product-card mb-3 h-100" style="width: 100%;">
-                                    <img src="${product.photo}" class="card-img-top p-2" alt="${product.title}">
-                                    <div class="card-body d-flex flex-column">
-                                        <h5 class="fs-6 fw-light flex-grow-1 product-title">${product.title}</h5>
-                                        <p class="card-text fw-semibold">от ${ product.price } Р./м2</p>
-                                        <button onclick="moveToForm()" class="btn card-btn fw-bold px-3 mt-2">Заказать</button>
-                                        <button class="btn btn-secondary fw-bold px-3 mt-2"
-                                            onclick="openModal('${product.id}', '${product.title}', \`${product.description}\`, '${product.photo}', '${product.price}')">
-                                            Подробнее
-                                        </button>
-                                    </div>
-                                </div>
-                            </div>
-                        `;
-                        productList.insertAdjacentHTML('beforeend', productHtml);
-                    });
-                });
-        };
-    
-        filterButtons.forEach(button => {
-            button.addEventListener('click', () => {
-                const category = button.dataset.category;
-                filterButtons.forEach(btn => btn.classList.remove('active'));
-                button.classList.add('active');
-                loadProducts(category);
-            });
-        });
-    
-        loadProducts(defaultCategory);
-    
-        const defaultButton = document.querySelector(`.filter-btn[data-category="${defaultCategory}"]`);
-        if (defaultButton) {
-            defaultButton.classList.add('active');
-        }
-    });    
-</script>
-<script>
-    function openModal(productId, title, description, imageUrl, price) {
-        const realPrice = price + " Р.";
-        document.getElementById('product-modal').style.display = 'block';
-        document.getElementById('modal-title').innerText = title;
-        document.getElementById('modal-description').innerHTML = description;
-        document.getElementById('modal-image').src = imageUrl;
-        document.getElementById('price').innerText = realPrice;
-    }
-    
+</section>
 
-    function closeModal() {
-        document.getElementById('product-modal').style.display = 'none';
-    }
-</script>
-<script>
-    function moveToForm() {
-        document.getElementById('product-modal').style.display = 'none';
-        document.getElementById('index-form').scrollIntoView({ behavior: 'smooth' });
-    }
-</script>
+<section class="section section--surface" id="process">
+    <div class="container">
+        <div class="section__head">
+            <h2 class="h2">От заявки до установленной двери</h2>
+        </div>
+        <ol class="steps">
+            <li class="step">
+                <span class="step__num" aria-hidden="true"></span>
+                <h3 class="h3 step__title">Заявка</h3>
+                <p>Звоните, пишите в мессенджер или оставьте номер — перезвоним и уточним задачу.</p>
+            </li>
+            <li class="step">
+                <span class="step__num" aria-hidden="true"></span>
+                <h3 class="h3 step__title">Замер</h3>
+                <p>Замерщик бесплатно приезжает на объект, снимает размеры проёма и помогает выбрать модель.</p>
+            </li>
+            <li class="step">
+                <span class="step__num" aria-hidden="true"></span>
+                <h3 class="h3 step__title">Производство</h3>
+                <p>Изготавливаем дверь по вашим размерам за 24 часа на производстве в Москве.</p>
+            </li>
+            <li class="step">
+                <span class="step__num" aria-hidden="true"></span>
+                <h3 class="h3 step__title">Доставка</h3>
+                <p>Привозим на объект: по Московской области бесплатно, в регионы — за 2–7 рабочих дней.</p>
+            </li>
+            <li class="step">
+                <span class="step__num" aria-hidden="true"></span>
+                <h3 class="h3 step__title">Монтаж</h3>
+                <p>Устанавливаем по нормам пожарной безопасности и передаём сертификаты на изделие.</p>
+            </li>
+        </ol>
+    </div>
+</section>
 
+{% if gallery_photos or blogs %}
+<section class="section" id="works">
+    <div class="container">
+        <div class="section__head">
+            <h2 class="h2">Наши работы</h2>
+            <a class="text-link" href="{% url 'galery' %}">Все фото и кейсы</a>
+        </div>
+        {% if gallery_photos %}
+        <div class="strip">
+            {% for photo in gallery_photos %}
+            <a class="strip__item" href="{{ photo.photo.url }}" data-lightbox="works" data-caption="{{ photo.caption }}">
+                <img src="{{ photo.photo.url }}" alt="{{ photo.caption|default:'Установленная противопожарная дверь' }}" loading="lazy">
+            </a>
+            {% endfor %}
+        </div>
+        {% endif %}
+        {% if blogs %}
+        <div class="cases cases--after">
+            {% for blog in blogs %}
+            <a class="case" href="{% url 'galery_detail' blog.slug %}">
+                <span class="case__photo">
+                    {% if blog.photos.first %}<img src="{{ blog.photos.first.photo.url }}" alt="" loading="lazy">{% endif %}
+                </span>
+                <span class="case__body">
+                    <span class="case__title">{{ blog.title }}</span>
+                    <span class="case__text">{{ blog.excerpt|truncatewords:22 }}</span>
+                    <span class="case__more text-link">Читать кейс</span>
+                </span>
+            </a>
+            {% endfor %}
+        </div>
+        {% endif %}
+    </div>
+</section>
+{% endif %}
+
+{% if certificates %}
+<section class="section section--surface" id="docs">
+    <div class="container">
+        <div class="section__head">
+            <div>
+                <h2 class="h2">Сертификаты и лицензии</h2>
+                <p class="lede">Сертификаты пожарной безопасности на двери, ворота, люки и алюминиевые конструкции, протоколы испытаний и лицензия на монтажные работы. Копии передаём вместе с изделием.</p>
+            </div>
+            <a class="text-link" href="{% url 'sertificates' %}">Все документы: {{ certificates_total }}</a>
+        </div>
+        <div class="docs">
+            {% for certificate in certificates %}
+            <a class="doc" href="{{ certificate.photo.url }}" data-lightbox="docs" data-caption="{{ certificate.title|default:'' }}">
+                <span class="doc__sheet"><img src="{{ certificate.photo.url }}" alt="{{ certificate.title|default:'Сертификат' }}" loading="lazy"></span>
+            </a>
+            {% endfor %}
+        </div>
+    </div>
+</section>
+{% endif %}
+
+<section class="section" id="faq">
+    <div class="container faq">
+        <div class="faq__aside">
+            <h2 class="h2">Частые вопросы</h2>
+            <p>Не нашли свой? Позвоните: <a class="text-link" href="tel:{{ site.phones.0.tel }}">{{ site.phones.0.display }}</a></p>
+        </div>
+        <div class="faq__list">
+            <details class="faq__item" open>
+                <summary>За сколько вы изготовите дверь?</summary>
+                <p class="faq__answer">Дверь по вашим размерам — за 24 часа. Часть моделей есть в наличии. Срок по воротам, алюминиевым и остеклённым конструкциям назовём после замера.</p>
+            </details>
+            <details class="faq__item">
+                <summary>Можно заказать нестандартный размер?</summary>
+                <p class="faq__answer">Да. Делаем двери под ваш проём: узкие, широкие, полуторные и двупольные. Замерщик приезжает бесплатно и снимает точные размеры.</p>
+            </details>
+            <details class="faq__item">
+                <summary>Чем EI 30 отличается от EI 60?</summary>
+                <p class="faq__answer">Числом минут, которые дверь сдерживает огонь и жар: 30 или 60. Требуемый предел зависит от назначения помещения — он указан в проекте здания или в предписании пожарного надзора. Если документов под рукой нет, подскажем по телефону.</p>
+            </details>
+            <details class="faq__item">
+                <summary>Какие документы я получу?</summary>
+                <p class="faq__answer">Сертификат соответствия требованиям пожарной безопасности на изделие. Монтаж выполняем по лицензии. Все сертификаты, протоколы испытаний и лицензию можно посмотреть на странице <a class="text-link" href="{% url 'sertificates' %}">«Сертификаты»</a>.</p>
+            </details>
+            <details class="faq__item">
+                <summary>В какой цвет можно покрасить дверь?</summary>
+                <p class="faq__answer">Дверь можно взять в грунте под окраску или с порошковой окраской по каталогу RAL. В каталоге есть модели в RAL 7035, 7040, 9016, 8017, 5005, 3000 и других цветах — нужный оттенок уточните у менеджера.</p>
+            </details>
+            <details class="faq__item">
+                <summary>Вы доставляете в другие регионы?</summary>
+                <p class="faq__answer">Да, по всей России, включая удалённые районы. Срок — от 2 до 7 рабочих дней в зависимости от региона. По Московской области доставка бесплатная.</p>
+            </details>
+            <details class="faq__item">
+                <summary>Как узнать точную цену?</summary>
+                <p class="faq__answer">В каталоге цены указаны «от». Итог зависит от размера проёма, предела огнестойкости, остекления и фурнитуры. Точную сумму называем после бесплатного замера.</p>
+            </details>
+        </div>
+    </div>
+</section>
 
 {% endblock content %}

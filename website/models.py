@@ -1,4 +1,8 @@
+import html
+import re
+
 from django.db import models
+from django.utils.html import strip_tags
 from django.utils.text import slugify
 from tinymce.models import HTMLField
 
@@ -20,6 +24,11 @@ class Blog(models.Model):
 
     def __str__(self):
         return self.title
+
+    @property
+    def excerpt(self):
+        """Текст статьи без разметки — для анонсов в списках."""
+        return html.unescape(strip_tags(self.content)).replace('\xa0', ' ').strip()
 
 
 class BlogPhoto(models.Model):
@@ -96,9 +105,29 @@ class Product(models.Model):
     )
     description = HTMLField(verbose_name="Описание")
     
+    # Категории, где цена указана за изделие, а не за квадратный метр
+    PRICE_PER_ITEM_CATEGORIES = ('fire_hatches', 'hidden_doors', 'ultra_clear_structures')
+
     class Meta:
         verbose_name = "Продукт"
         verbose_name_plural = "Продукты"
-        
+
     def __str__(self):
         return self.title
+
+    @property
+    def price_unit(self):
+        return '₽' if self.category in self.PRICE_PER_ITEM_CATEGORIES else '₽/м²'
+
+    @property
+    def price_display(self):
+        # 10300 -> «10 300» с неразрывным пробелом
+        return f"{self.price:,}".replace(',', '\u00a0')
+
+    @property
+    def rating(self):
+        """Предел огнестойкости из названия: «... дверь ei60 ...» -> «EI 60»."""
+        match = re.search(r'(EI[WS]{0,2})\s*-?\s*(\d{2,3})', self.title, re.IGNORECASE)
+        if not match:
+            return ''
+        return f"{match.group(1).upper()} {match.group(2)}"

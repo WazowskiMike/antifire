@@ -1,139 +1,135 @@
 {% extends "base.html" %}
 {% load static %}
-{% block title %}Противопожарные двери - Доставка и монтаж{% endblock title %}
+{% block title %}Доставка и монтаж противопожарных дверей — Москва и вся Россия{% endblock title %}
+{% block description %}Доставка противопожарных дверей по всей России за 2–7 рабочих дней, по Московской области бесплатно. Монтаж по нормам пожарной безопасности, гарантия на двери и работы.{% endblock description %}
 {% block content %}
-<div class="container my-3">
-    <div class="row">
-        <div class="col-12">
-            <p class="fw-semibold font-s"><a href="/" class="underline text-black">Главная</a> <i class="fa-solid fa-arrow-right mx-2 font-s"></i> Доставка и монтаж</p>
+
+<section class="page-head">
+    <div class="container">
+        <ol class="crumbs">
+            <li><a href="{% url 'index' %}">Главная</a></li>
+            <li aria-current="page">Доставка и монтаж</li>
+        </ol>
+        <h1 class="h1">Доставка и монтаж</h1>
+        <p class="lede">Привозим двери по всей России и устанавливаем их по нормам пожарной безопасности. После монтажа передаём сертификаты и даём гарантию на работы.</p>
+    </div>
+</section>
+
+<section class="section">
+    <div class="container">
+        <div class="section__head">
+            <h2 class="h2">Доставка</h2>
+        </div>
+        <div class="cols3">
+            <div class="col">
+                <span class="col__big">2–7 дней</span>
+                <h3 class="h3">Сроки</h3>
+                <p>От двух до семи рабочих дней в зависимости от региона. Если нужно привезти к определённому времени — скажите, постараемся подстроиться.</p>
+            </div>
+            <div class="col">
+                <span class="col__big">Вся Россия</span>
+                <h3 class="h3">География</h3>
+                <p>Работаем по всей стране, в том числе доставляем в удалённые районы.</p>
+            </div>
+            <div class="col">
+                <span class="col__big">Упаковка</span>
+                <h3 class="h3">Защита в дороге</h3>
+                <p>Упаковываем каждое изделие с учётом его веса и габаритов, чтобы полотно и покрытие не пострадали в дороге.</p>
+            </div>
+        </div>
+        <div class="banner">
+            <div>
+                <p class="banner__title">По Московской области — бесплатно</p>
+                <p>Привезём дверь на объект без доплаты за доставку.</p>
+            </div>
+            <a class="btn btn--onred" href="#lead">Оставить заявку</a>
         </div>
     </div>
-</div>
-<div class="container mt-3">
-    <div class="row">
-        <div class="col-12">
-            <h1 class="fs-4">Доставка</h1>
+</section>
+
+<section class="section section--surface">
+    <div class="container">
+        <div class="section__head">
+            <div>
+                <h2 class="h2">Монтаж</h2>
+                <p class="lede">От установки зависит, сработает ли дверь при пожаре: неплотный притвор или незаполненный шов сводят огнестойкость на нет. Поэтому монтируем сами и отвечаем за результат.</p>
+            </div>
         </div>
-    </div>
-    <div class="row mt-2">
-        <div class="col-12">
-            <p class="fw-medium">Мы понимаем, как важна безопасность, и поэтому гарантируем надежную и быструю доставку наших противопожарных дверей.</p>
-            <ul>
-                <li><span class="fw-semibold">Сроки доставки:</span> от 2 до 7 рабочих дней в зависимости от региона.</li>
-                <li><span class="fw-semibold">Условия доставки:</span> мы работаем по всей территории страны, с возможностью доставки в удалённые районы.</li>
-                <li><span class="fw-semibold">Упаковка и защита:</span> все товары упакованы с учётом их веса и габаритов, чтобы они не пострадали в процессе транспортировки.</li>
-            </ul>
-            <p class="mt-2">Если у вас есть особые пожелания по времени доставки — мы постараемся учесть все нюансы.</p>
-        </div>
-    </div>
-</div>
-<div class="container my-3">
-    <div class="row">
-        <div class="col-12">
-            <div class="msk-delivery p-4 d-flex justify-content-center">
-                <p class="text-white fs-4 fw-semibold text-center">Доставка по Московской области - Бесплатная!</p>
+        <div class="split">
+            <div class="points">
+                <div class="point">
+                    <h3 class="h3">Точный замер перед установкой</h3>
+                    <p>Мастер снимает размеры проёма и учитывает особенности помещения — дверь приезжает на объект уже под ваш проём, без подгонки на месте.</p>
+                </div>
+                <div class="point">
+                    <h3 class="h3">Двери любого типа</h3>
+                    <p>Ставим и стандартные модели, и изделия по индивидуальным размерам: в жилых домах, офисах, на складах и производствах.</p>
+                </div>
+                <div class="point">
+                    <h3 class="h3">Быстро и аккуратно</h3>
+                    <p>Работы выполняем в согласованный срок и без задержек. После установки проверяем, как дверь закрывается и уплотняется.</p>
+                </div>
+                <div class="point">
+                    <h3 class="h3">По ГОСТ и нормам пожарной безопасности</h3>
+                    <p>Монтаж ведём по действующим нормам и лицензии на монтажные работы. Сертификаты на изделие передаём вам — их спрашивает пожарная инспекция.</p>
+                </div>
+            </div>
+            <div class="split__photo">
+                <img src="{% static 'img/delivery.png' %}" alt="Монтажники устанавливают дверную коробку" width="388" height="505" loading="lazy">
             </div>
         </div>
     </div>
-</div>
-<div class="container my-3">
-    <div class="row">
-        <div class="col-12">
-            <h1 class="fs-4">Монтаж</h1>
+</section>
+
+<section class="section dark">
+    <div class="container">
+        <div class="section__head">
+            <h2 class="h2">Гарантия и сервис</h2>
         </div>
-    </div>
-    <div class="row mt-2">
-        <div class="col-12 col-lg-8">
-            <p><span class="fw-bold">Профессиональный монтаж противопожарных дверей</span><br>Монтаж противопожарных дверей — это ключевая часть обеспечения безопасности вашего помещения. Профессиональная установка гарантирует не только надежную защиту от огня, но и сохранение функциональности дверей в критических ситуациях. Мы понимаем важность каждой детали, поэтому наши специалисты тщательно подходят к каждому этапу работы.</p>
-            <p class="mt-3"><span class="fw-bold">Комплексный подход к установке</span><br>Мы занимаемся монтажом противопожарных дверей всех типов: как стандартных моделей, так и индивидуальных решений, разработанных с учетом специфики объекта. Каждый проект требует особого подхода, будь то установка в жилых домах, офисах или производственных помещениях.</p>
-            <p class="mt-3"><span class="fw-bold">Скорость и точность установки</span><br>Мы ценим ваше время, поэтому монтаж противопожарных дверей выполняется быстро и точно. Благодаря высокой квалификации и профессионализму наших специалистов, все работы проводятся в срок и с максимальной аккуратностью, исключая любые задержки.</p>
-            <p class="mt-3"><span class="fw-bold">Предварительная подготовка и точные замеры</span><br>Перед началом установки наши мастера проводят детальные замеры, чтобы гарантировать, что дверь будет установлена идеально. Мы учитываем все особенности помещения и создаем оптимальные условия для монтажа, что помогает избежать проблем в процессе работы.</p>
-            <p class="mt-3"><span class="fw-bold">Соответствие стандартам и сертификация</span><br>Вся работа по монтажу противопожарных дверей проводится в строгом соответствии с действующими нормами ГОСТ и требованиями по пожарной безопасности. Мы предоставляем все необходимые сертификаты и гарантии на выполненные работы, что подтверждает их высокое качество и соответствие законодательству.</p>
-        </div>
-        <div class="col-12 col-lg-4 mt-2 mt-lg-0">
-            <img src="{% static "img/delivery.png" %}" alt="Монтаж">
-        </div>
-    </div>
-</div>
-<div class="container my-3">
-    <div class="row">
-        <div class="col-12">
-            <div class="guarantee p-4 mt-3">
-                <h1 class="fs-4 text-white">Гарантии и сервисное обслуживание</h1>
-                <p class="text-white mt-3">Мы предоставляем гарантию на все наши двери и услуги по монтажу:</p>
-                <ul>
-                    <li class="text-white"><span class="fw-semibold">Гарантия на двери: </span>от 5 лет в зависимости от модели.</li>
-                    <li class="text-white"><span class="fw-semibold">Гарантия на монтаж:</span>1 год.</li>
-                </ul>
-                <p class="text-white mt-3">Кроме того, после установки мы предлагаем сервисное обслуживание дверей, включая проверку работоспособности, настройку механизмов и замену деталей.</p>
+        <div class="cols3">
+            <div class="col">
+                <span class="col__big">{{ site.warranty }}</span>
+                <h3 class="h3">На двери</h3>
+                <p>Гарантия производителя на изделие.</p>
+            </div>
+            <div class="col">
+                <span class="col__big">{{ site.warranty_install }}</span>
+                <h3 class="h3">На монтаж</h3>
+                <p>Отдельная гарантия на работы по установке.</p>
+            </div>
+            <div class="col">
+                <span class="col__big">Сервис</span>
+                <h3 class="h3">После установки</h3>
+                <p>Проверяем работоспособность двери, настраиваем механизмы и меняем детали, если они износились.</p>
             </div>
         </div>
     </div>
-</div>
-<div class="container my-3">
-    <div class="row">
-        <div class="col-12">
-            <h1 class="fs-4">Почему выбирают нас?</h1>
+</section>
+
+<section class="section">
+    <div class="container">
+        <div class="section__head">
+            <h2 class="h2">Почему выбирают нас</h2>
         </div>
-    </div>
-    <div class="row mt-2">
-        <div class="col-12">
-            <div class="row">
-                <div class="col-12 col-md-6 col-lg-3 mark-background py-3 d-flex align-items-center justify-content-center mt-3 mt-lg-0">
-                    <p class="fw-semibold">Опыт и профессионализм</p>
-                </div>
-                <div class="col-12 col-md-6 col-lg-3 mark-background py-3 d-flex align-items-center justify-content-center mt-3 mt-lg-0">
-                    <p class="fw-semibold">Широкий ассортимент</p>
-                </div>
-                <div class="col-12 col-md-6 col-lg-3 mark-background py-3 d-flex align-items-center justify-content-center mt-3 mt-lg-0">
-                    <p class="fw-semibold">Комплексный сервис</p>
-                </div>
-                <div class="col-12 col-md-6 col-lg-3 mark-background py-3 d-flex align-items-center justify-content-center mt-3 mt-lg-0">
-                    <p class="fw-semibold">Доступные цены</p>
-                </div>
+        <div class="cols4">
+            <div class="col">
+                <h3 class="h3">Опыт и профессионализм</h3>
+                <p>Двери устанавливают наши специалисты: в жилых домах, офисах, на складах и производствах.</p>
+            </div>
+            <div class="col">
+                <h3 class="h3">Широкий ассортимент</h3>
+                <p>Двери, ворота, люки, алюминиевые и остеклённые конструкции: стандартные и по вашим размерам.</p>
+            </div>
+            <div class="col">
+                <h3 class="h3">Комплексный сервис</h3>
+                <p>Замер, производство, доставка, монтаж и обслуживание — у одного подрядчика.</p>
+            </div>
+            <div class="col">
+                <h3 class="h3">Доступные цены</h3>
+                <p>Двери собственного производства. Цены открыто указаны в <a class="text-link" href="{% url 'index' %}#catalog">каталоге</a>.</p>
             </div>
         </div>
     </div>
-</div>
-<div class="container">
-    <div class="row">
-        <div class="col-12 col-lg-8">
-            <div class="form-footer">
-                <div class="form-container">
-                    <h3>Оставьте заявку и получите бесплатную консультацию!</h3>
-                    <form action="" method="post">
-                        {% csrf_token %}
-                        <div class="form-group">
-                            <input type="text" id="name" name="name" placeholder=" " required>
-                            <label for="name">Имя</label>
-                        </div>
-                        <div class="form-group">
-                            <input type="text" id="phone" name="phone" placeholder=" " required>
-                            <label for="phone">Номер телефона</label>
-                        </div>
-                        <div class="mb-3">
-                            <small class="form-text">
-                                *Оставляя заявку вы соглашаетесь с <a href="#">политикой конфиденциальности и правилами пользования</a>.
-                            </small>
-                        </div>
-                        <button type="submit">Получить консультацию!</button>
-                    </form>
-                </div>
-            </div>
-        </div>
-        <div class="col-12 col-lg-4 d-flex flex-column justify-content-center">
-            <h1 class="fs-4">Контакты</h1>
-            <p class="mt-2 fw-semibold"><i class="fa-solid fa-envelope me-2"></i>Email</p>
-            <a href="mailto:info@nes-agency.ru" class="text-black underline">info@nes-agency.ru</a>
-            <p class="mt-2 fw-semibold"><i class="fa-solid fa-phone me-2"></i>Телефон</p>
-            <a href="tel:+7 (968) 792-22-61" class="text-black underline">+7 (968) 792-22-61</a>
-            <a href="tel:+7 (495) 226-28-02" class="text-black underline">+7 (495) 226-28-02</a>
-            <p class="mt-2 fw-semibold">Социальные сети</p>
-            <div class="socials d-flex">
-                <a href="https://api.whatsapp.com/send?phone=79687922261" class="me-2"><i class="fa-brands fa-square-whatsapp" style="color: #63E6BE;"></i></a>
-                <a href="#"><i class="fa-brands fa-telegram" style="color: #74C0FC;"></i></a>
-            </div>
-        </div>
-    </div>
-</div>
+</section>
+
 {% endblock content %}
